@@ -1,0 +1,849 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Level Up · Book 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#121212; --paper:#ffffff; --soft:#f3f3f1; --line:#c9c9c4; --mute:#5b5b58;
+  --l1:#ff5a1f; --l1-soft:#fff0e9;
+  --l2:#1f6bff; --l2-soft:#eaf1ff;
+  --lvl:var(--l1); --lvl-soft:var(--l1-soft);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#d9d9d6;color:var(--ink)}
+body{font-family:"Lexend",system-ui,sans-serif;font-size:11.5pt;line-height:1.45}
+@page{size:A4;margin:0}
+@media print{html,body{background:var(--paper)} .page{margin:0;box-shadow:none}}
+.page{width:210mm;height:297mm;padding:13mm 14mm 16mm;margin:8mm auto;background:var(--paper);
+  position:relative;overflow:hidden;page-break-after:always;break-after:page;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.page:last-child{page-break-after:auto}
+.lv1{--lvl:var(--l1);--lvl-soft:var(--l1-soft)}
+.lv2{--lvl:var(--l2);--lvl-soft:var(--l2-soft)}
+.he{direction:rtl;text-align:right;font-family:"Rubik",sans-serif}
+.he-in{font-family:"Rubik",sans-serif;direction:rtl;unicode-bidi:isolate}
+h1,h2,h3,.disp{font-family:"Rubik",sans-serif}
+.foot{position:absolute;bottom:7mm;left:14mm;right:14mm;display:flex;justify-content:space-between;
+  font-family:"Rubik";font-size:8.5pt;color:var(--mute);border-top:1px solid var(--line);padding-top:2mm}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:5mm}
+.chip{display:inline-block;font-family:"Rubik";font-weight:700;font-size:8.5pt;letter-spacing:.08em;
+  text-transform:uppercase;background:var(--ink);color:#fff;padding:1.2mm 3mm;border-radius:99px}
+.chip.lvl{background:var(--lvl)}
+.sec{display:flex;align-items:baseline;gap:3mm;margin:0 0 2.5mm}
+.sec .n{font-family:"Rubik";font-weight:900;font-size:10pt;color:#fff;background:var(--lvl);
+  width:7mm;height:7mm;border-radius:2mm;display:inline-flex;align-items:center;justify-content:center;flex:none;transform:translateY(1mm)}
+.sec h2{font-size:15pt;font-weight:900;letter-spacing:-.01em}
+.sec .heh{font-size:10pt;color:var(--mute);margin-inline-start:auto;font-weight:500}
+.box{border:2px solid var(--ink);border-radius:4mm;padding:4mm;margin-bottom:5mm}
+.box.soft{background:var(--lvl-soft);border-color:var(--lvl)}
+.box.gray{background:var(--soft);border-color:var(--soft)}
+.inst{font-size:10pt;margin-bottom:3mm}
+.inst .he-in{color:var(--mute)}
+.line{border-bottom:1.5px solid var(--line);height:8mm}
+.blank{display:inline-block;min-width:18mm;border-bottom:1.5px solid var(--ink);height:1em;vertical-align:-0.25em}
+.grid{display:grid;gap:3mm}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}.g6{grid-template-columns:repeat(6,1fr)}
+.word{font-family:"Lexend";font-weight:500;font-size:14pt}
+.pair{display:flex;justify-content:center;gap:4mm;border:1.5px solid var(--line);border-radius:3mm;padding:2.5mm 1mm;font-size:13pt;font-weight:500}
+.pair span{padding:0 1.5mm}
+.small{font-size:9pt;color:var(--mute)}
+.tag{font-family:"Rubik";font-weight:700;font-size:8pt;letter-spacing:.06em;text-transform:uppercase;color:var(--lvl)}
+.check{display:inline-block;width:4.5mm;height:4.5mm;border:1.5px solid var(--ink);border-radius:1mm;vertical-align:-0.7mm}
+
+/* cover */
+.cover{background:var(--ink);color:#fff;padding:0}
+.cover .inner{height:100%;padding:16mm;display:flex;flex-direction:column}
+.cover .big{font-family:"Rubik";font-weight:900;font-size:92pt;line-height:.86;letter-spacing:-.04em;margin-top:22mm}
+.cover .big .o{color:var(--l1)}
+.cover .bar{display:flex;gap:3mm;margin:9mm 0}
+.cover .bar i{display:block;height:5mm;flex:1;border-radius:1mm;background:#333}
+.cover .bar i.on1{background:var(--l1)} .cover .bar i.on2{background:var(--l2)}
+.cover .sub{font-family:"Rubik";font-size:18pt;font-weight:500}
+.cover .sub b{font-weight:900}
+.cover .fields{margin-top:auto;display:grid;grid-template-columns:2fr 1fr;gap:6mm;font-family:"Rubik"}
+.cover .fields div{border-bottom:2px solid #fff;padding-bottom:1mm;font-size:10pt;color:#bbb;height:14mm;display:flex;align-items:flex-end}
+.cover .cmsg{margin-top:9mm;font-size:13pt;color:#ddd}
+
+/* level opener */
+.lvlhead{background:var(--lvl);color:#fff;border-radius:5mm;padding:6mm 7mm;margin-bottom:5mm;position:relative;overflow:hidden}
+.lvlhead .num{position:absolute;right:5mm;top:-9mm;font-family:"Rubik";font-weight:900;font-size:120pt;opacity:.22;line-height:1}
+.lvlhead .k{font-family:"Rubik";font-weight:700;letter-spacing:.12em;font-size:9pt;text-transform:uppercase}
+.lvlhead h1{font-size:30pt;font-weight:900;line-height:1;margin:1mm 0 2mm;letter-spacing:-.02em}
+.lvlhead .mission{font-size:11pt}
+.lvlhead .mission .he-in{opacity:.9}
+
+.sandwich{display:flex;align-items:center;justify-content:center;gap:2mm;margin:2mm 0 3mm}
+.sandwich .t{width:20mm;height:20mm;border-radius:3mm;border:2.5px solid var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:"Lexend";font-weight:700;font-size:24pt;line-height:1}
+.sandwich .t small{font-family:"Rubik";font-size:7pt;font-weight:500;color:var(--mute);margin-top:1mm}
+.sandwich .t.v{background:var(--lvl);color:#fff;border-color:var(--lvl)}
+.sandwich .t.v small{color:#fff}
+.sandwich .eq{font-family:"Rubik";font-weight:900;font-size:18pt}
+
+.vcard{border:2px solid var(--ink);border-radius:3.5mm;padding:3mm;text-align:center}
+.vcard .L{font-family:"Lexend";font-weight:700;font-size:30pt;line-height:1;color:var(--lvl)}
+.vcard .w{font-weight:700;font-size:13pt;margin-top:1mm}
+.vcard .h{font-size:9.5pt;margin-top:1.5mm}
+.vcard .tip{font-size:8.3pt;color:var(--mute);margin-top:1mm;line-height:1.3}
+
+.sortcol{border:2px solid var(--ink);border-radius:3mm;min-height:44mm}
+.sortcol .hd{background:var(--ink);color:#fff;text-align:center;font-family:"Lexend";font-weight:700;font-size:15pt;padding:1mm;border-radius:1.5mm 1.5mm 0 0}
+.sortcol .ln{border-bottom:1.5px solid var(--line);height:8.5mm;margin:0 2.5mm}
+.bank{display:flex;flex-wrap:wrap;gap:2mm 3mm;justify-content:center}
+.bank span{border:1.5px dashed var(--mute);border-radius:2mm;padding:1mm 3mm;font-weight:500;font-size:12.5pt}
+
+.ladder{display:flex;flex-direction:column;gap:1.6mm}
+.rung{display:grid;grid-template-columns:7mm 1fr 30mm;align-items:center;gap:2mm;font-size:10pt}
+.rung .i{font-family:"Rubik";font-weight:900;color:var(--lvl)}
+.rung .b{border:2px solid var(--ink);border-radius:2mm;height:9mm;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13pt}
+.rung.start .b{background:var(--ink);color:#fff}
+
+.rc{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5mm}
+.rc div{border:1.5px solid var(--line);border-radius:2.5mm;padding:2mm 2.5mm;display:flex;justify-content:space-between;align-items:center}
+.rc b{font-size:13.5pt;font-weight:500}
+.rc em{font-style:normal;font-family:"Rubik";font-size:8.5pt;color:var(--mute);white-space:nowrap}
+
+.speed{display:grid;grid-template-columns:repeat(6,1fr);border:2px solid var(--ink);border-radius:3mm;overflow:hidden}
+.speed span{text-align:center;padding:2mm 0;font-size:13pt;font-weight:500;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.speed span:nth-child(6n){border-right:0}
+.speed span:nth-last-child(-n+6){border-bottom:0}
+.tries{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;margin-top:3mm}
+.tries div{border:1.5px solid var(--ink);border-radius:2.5mm;padding:2mm 3mm;font-family:"Rubik";font-size:9pt;font-weight:700;height:13mm}
+
+/* phone chat */
+.phone{width:84mm;border:3px solid var(--ink);border-radius:9mm;padding:4mm 4mm 5mm;background:#fff;margin:0 auto}
+.phone .scr{background:var(--soft);border-radius:5mm;padding:3mm}
+.phone .ttl{text-align:center;font-family:"Rubik";font-weight:700;font-size:9pt;margin-bottom:2mm;color:var(--mute)}
+.msg{max-width:78%;padding:1.8mm 3mm;border-radius:3.5mm;margin:1.5mm 0;font-size:11.5pt;line-height:1.3}
+.msg .who{display:block;font-family:"Rubik";font-size:7pt;font-weight:700;letter-spacing:.06em;opacity:.7}
+.msg.l{background:#fff;border:1.5px solid var(--line);border-bottom-left-radius:1mm}
+.msg.r{background:var(--lvl);color:#fff;margin-left:auto;border-bottom-right-radius:1mm}
+.opts{display:flex;gap:2.5mm;flex-wrap:wrap}
+.opts span{border:1.5px solid var(--ink);border-radius:99px;padding:.6mm 3mm;font-size:10pt}
+.q{margin-bottom:3.2mm;font-size:10.5pt}
+.q b.qn{font-family:"Rubik";color:var(--lvl);margin-right:1.5mm}
+
+.vocab{width:100%;border-collapse:separate;border-spacing:0 1.1mm}
+.vocab td{padding:1.3mm 2.5mm;vertical-align:middle;background:var(--soft)}
+.vocab td:first-child{border-radius:2.5mm 0 0 2.5mm;font-weight:700;font-size:13pt;width:24mm;background:var(--lvl);color:#fff}
+.vocab td:last-child{border-radius:0 2.5mm 2.5mm 0}
+.vocab .heb{font-family:"Rubik";direction:rtl;text-align:right;width:36mm;font-size:10pt}
+.vocab .ex{font-size:10.3pt}
+.vocab .slang{font-family:"Rubik";font-size:7pt;font-weight:700;background:var(--ink);color:#fff;border-radius:99px;padding:.3mm 1.8mm;margin-left:1.5mm;vertical-align:1.5pt}
+
+.heart{display:flex;gap:2.5mm;flex-wrap:wrap}
+.heart span{border:2px solid var(--ink);border-radius:2.5mm;padding:1mm 3.5mm;font-weight:700;font-size:13pt;position:relative}
+.heart span::after{content:"♥";position:absolute;top:-2.6mm;right:-1.6mm;font-size:9pt;color:var(--lvl);background:#fff;line-height:1}
+
+.scale{display:grid;grid-template-columns:1fr 18mm 18mm 18mm;align-items:center;font-size:10pt;border-bottom:1px solid var(--line);padding:2mm 0}
+.scale.hd{font-family:"Rubik";font-weight:700;font-size:8pt;text-align:center;color:var(--mute);border-bottom:0;padding-bottom:0}
+.scale.hd div:first-child{text-align:left}
+.scale .c{text-align:center}
+.badge{border:3px dashed var(--lvl);border-radius:5mm;padding:4mm 5mm;display:flex;align-items:center;gap:5mm}
+.badge .medal{width:26mm;height:26mm;border-radius:50%;background:var(--lvl);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:"Rubik";font-weight:900;flex:none;line-height:1}
+.badge .medal b{font-size:26pt}.badge .medal small{font-size:6.5pt;letter-spacing:.1em}
+
+/* digraph cards */
+.dg{border:2px solid var(--ink);border-radius:3.5mm;padding:3mm;display:grid;grid-template-columns:19mm 1fr;gap:3mm;align-items:center}
+.dg .L{font-family:"Lexend";font-weight:700;font-size:25pt;color:#fff;background:var(--lvl);border-radius:2.5mm;text-align:center;padding:1.5mm 0;line-height:1.1}
+.dg .ws{font-weight:700;font-size:11.5pt}
+.dg .h{font-size:9.3pt;line-height:1.35;margin-top:.8mm}
+.dg .body{font-size:8.3pt;color:var(--mute);margin-top:.6mm}
+
+.ad{border:3px solid var(--ink);border-radius:4mm;overflow:hidden}
+.ad .hd{background:var(--ink);color:#fff;padding:3mm 5mm;display:flex;justify-content:space-between;align-items:center}
+.ad .hd b{font-family:"Rubik";font-weight:900;font-size:17pt;letter-spacing:-.01em}
+.ad .hd small{font-family:"Rubik";font-size:8.5pt;letter-spacing:.1em}
+.ad .bd{padding:4mm 5mm;font-size:11.8pt;line-height:1.55}
+.ad .bd .hook{font-family:"Rubik";font-weight:900;font-size:16pt;color:var(--lvl);line-height:1.15;margin-bottom:2mm}
+.ad ul{list-style:none}
+.ad li{padding-left:5mm;position:relative}
+.ad li::before{content:"■";position:absolute;left:0;color:var(--lvl);font-size:8pt;top:1.2mm}
+.star{color:var(--lvl);font-weight:700}
+
+.map{display:grid;grid-template-columns:repeat(5,1fr);gap:3mm}
+.map div{border:2px solid var(--line);border-radius:3mm;padding:3mm 2mm;min-height:27mm;text-align:center;color:var(--mute);font-size:8.5pt;line-height:1.3}
+.map div b{display:block;font-family:"Rubik";font-weight:900;font-size:17pt;color:var(--line);line-height:1.1}
+.map div.on{border-color:var(--ink);color:var(--ink)}
+.map div.on b{color:var(--l1)} .map div.on.b2 b{color:var(--l2)}
+.map .st{display:block;margin-top:1.5mm;font-family:"Rubik";font-weight:700;font-size:7pt;letter-spacing:.08em}
+
+.steps{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2.5mm}
+.steps div{background:var(--soft);border-radius:3mm;padding:2.5mm 3mm;font-size:9pt;line-height:1.35}
+.steps div b{display:block;font-family:"Lexend";font-size:10.5pt}
+.steps div i{font-style:normal;font-family:"Rubik";color:var(--l1);font-weight:900;margin-right:1mm}
+
+.tguide p,.tguide li{font-size:10pt;line-height:1.55}
+.tguide h3{font-size:12pt;font-weight:900;margin:3.5mm 0 1.2mm}
+.tguide ul{padding-right:5mm}
+.say{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1.5px solid var(--ink);border-radius:3mm;overflow:hidden;font-size:9.5pt}
+.say div{padding:1.6mm 3mm;border-bottom:1px solid var(--line)}
+.say div:nth-child(odd){background:var(--soft);color:var(--mute)}
+.say .h{font-weight:700;background:var(--ink)!important;color:#fff!important}
+
+.key h3{font-size:12pt;font-weight:900;margin:2mm 0 1.5mm;color:var(--lvl)}
+.key p{font-size:9.6pt;margin-bottom:1.3mm;line-height:1.45}
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<section class="page cover">
+  <div class="inner">
+    <div><span class="chip" style="background:#fff;color:var(--ink)">English Reading Lab</span></div>
+    <div class="big">LEVEL<br><span class="o">UP.</span></div>
+    <div class="bar"><i class="on1"></i><i class="on2"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="sub"><b>Book 1</b> · Levels 1–2<br>Short Vowels · Two-Letter Teams</div>
+    <div class="cmsg he">החוברת הזאת שלך. כל עמוד הוא עוד צעד קדימה. בקצב שלך.</div>
+    <div class="fields">
+      <div>Name / שם</div>
+      <div>Start date / התחלתי</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="page lv1">
+  <div class="topbar"><span class="chip">How it works</span><span class="small he-in">איך זה עובד</span></div>
+  <h1 style="font-size:28pt;font-weight:900;letter-spacing:-.02em;line-height:1">Your map.</h1>
+  <p class="he" style="margin:2mm 0 5mm;font-size:11pt">יש 9 שלבים. כל שלב פותח עוד חלק מהשפה. סיימת שלב? מסמנים אותו ומקבלים תג. אין ציונים, אין תחרות. רק אתה מול אתה של אתמול.</p>
+
+  <div class="map">
+    <div class="on"><b>1</b>Short Vowels<span class="st">◉ BOOK 1</span></div>
+    <div class="on b2"><b>2</b>Two-Letter Teams<span class="st">◉ BOOK 1</span></div>
+    <div><b>3</b>Blends<br>st · bl · tr<span class="st">SOON</span></div>
+    <div><b>4</b>Magic E<span class="st">SOON</span></div>
+    <div><b>5</b>Vowel Teams<span class="st">SOON</span></div>
+    <div><b>6</b>Bossy R<span class="st">SOON</span></div>
+    <div><b>7</b>ou · oi · aw<span class="st">SOON</span></div>
+    <div><b>8</b>Soft C/G · Silent letters<span class="st">SOON</span></div>
+    <div><b>9</b>Big Words<span class="st">SOON</span></div>
+    <div style="border-style:dashed"><b>★</b>Final Boss<span class="st">SOON</span></div>
+  </div>
+
+  <h2 style="font-size:16pt;font-weight:900;margin:8mm 0 1mm">Every level. Same 9 steps.</h2>
+  <p class="he small" style="margin-bottom:3mm;font-size:9.5pt">כל שלב בנוי באותו סדר, ככה תמיד יודעים מה בא עכשיו.</p>
+  <div class="steps">
+    <div><b><i>1</i>The Rule</b><span class="he-in">החוק, קצר וברור</span></div>
+    <div><b><i>2</i>Ear Check</b><span class="he-in">מקשיבים ומזהים</span></div>
+    <div><b><i>3</i>Sound Sort</b><span class="he-in">ממיינים לפי צליל</span></div>
+    <div><b><i>4</i>Word Chains</b><span class="he-in">משנים אות, מקבלים מילה</span></div>
+    <div><b><i>5</i>Code Words</b><span class="he-in">מילים מומצאות, פענוח אמיתי</span></div>
+    <div><b><i>6</i>Speed Round</b><span class="he-in">שובר את השיא שלך</span></div>
+    <div><b><i>7</i>Real Life</b><span class="he-in">קריאה מהעולם האמיתי</span></div>
+    <div><b><i>8</i>Vocab Drop</b><span class="he-in">מילים שאנשים באמת אומרים</span></div>
+    <div><b><i>9</i>Check Yourself</b><span class="he-in">איך הלך לי?</span></div>
+  </div>
+
+  <div class="box soft" style="margin-top:7mm">
+    <div class="grid g2" style="gap:6mm">
+      <div>
+        <div class="tag">Tool #1 · Tap it</div>
+        <p class="he" style="font-size:10pt;margin-top:1mm">על כל <b>צליל</b> במילה, מקישים אצבע על השולחן (או על האגודל). cat = שלוש הקשות: c · a · t. ככה הגוף עוזר לראש.</p>
+      </div>
+      <div>
+        <div class="tag">Tool #2 · Heart Words ♥</div>
+        <p class="he" style="font-size:10pt;margin-top:1mm">יש מילים שלא מקשיבות לחוקים, כמו <b>the</b> ו-<b>said</b>. אותן לא מפענחים, לומדים אותן "בעל-פה ובלב". זה לא אתה, זו האנגלית.</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>LEVEL UP · Book 1</span><span>2</span></div>
+</section>
+
+<!-- ============ TEACHER GUIDE ============ -->
+<section class="page lv1">
+  <div class="topbar"><span class="chip">For the teacher</span><span class="small he-in">מדריך קצר למורה</span></div>
+  <div class="he tguide">
+    <h1 style="font-size:22pt;font-weight:900;line-height:1.1">איך לעבוד עם החוברת</h1>
+    <p style="margin-top:2mm">החוברת מיועדת לשיעור פרטני או לקבוצה קטנה. התוכן בסיסי, אבל העיצוב, הנושאים והשפה מכוונים לגיל 15–16. המטרה היא שהתלמיד ירגיש שהוא עובד על <b>מיומנות</b>, ולא שמחזירים אותו לכיתה א'.</p>
+
+    <h3>קצב מומלץ</h3>
+    <ul>
+      <li>כל שלב: 3–5 מפגשים. עדיף להישאר עוד מפגש ולהגיע לביטחון, מאשר להתקדם מהר מדי.</li>
+      <li>סדר קבוע לכל מפגש: חזרה קצרה (3 דק׳) ← תוכן חדש ← תרגול ← סיום בהצלחה.</li>
+      <li><b>תמיד לסיים במשהו שהולך טוב.</b> הזיכרון של השיעור נקבע בעיקר לפי הסוף שלו.</li>
+    </ul>
+
+    <h3>מבנה כל פעילות: אני ← אנחנו ← אתה</h3>
+    <p>קודם המורה מדגים בקול (כולל "חשיבה בקול"), אחר כך עושים יחד, ורק אז התלמיד לבד. זה מקטין את הסיכון לטעות מול המורה ושומר על תחושת מסוגלות.</p>
+
+    <h3>הגוף בתוך הלמידה</h3>
+    <ul>
+      <li><b>הקשה על צלילים (Tapping):</b> אצבע לכל צליל. צמד אותיות כמו sh = הקשה אחת.</li>
+      <li><b>תנועות פה:</b> בשלב 2 לכל צמד יש תנועה (אצבע על השפתיים ל-sh, לשון בחוץ ל-th). חיבור של צליל לתנועה ולתחושה בפה מחזק את הזיכרון (למידה רב-חושית).</li>
+      <li>אפשר לעבוד בעמידה, ליד הלוח, או עם כרטיסיות על השולחן. שינוי תנוחה מחזיר קשב.</li>
+    </ul>
+
+    <h3>קשיים אופייניים לדוברי עברית</h3>
+    <ul>
+      <li><b>e / i:</b> בעברית אין הבדל בין התנועות האלה, ולכן bed ו-bid נשמעות לתלמיד אותו דבר. להתעכב על זה בלי לחץ.</li>
+      <li><b>a / u:</b> המילים cap ו-cup מבלבלות. ה-u הקצרה נשמעת כמו "אַ" רפויה.</li>
+      <li><b>th:</b> אין צליל כזה בעברית. מקובל שבהתחלה ייצא "ס", "ת" או "ד". מתקנים בעדינות ובחיוך.</li>
+      <li><b>w / v:</b> לשים לב ב-wh.</li>
+    </ul>
+
+    <h3>מילים מומצאות (Code Words): למה?</h3>
+    <p>תלמידים מתקשים לומדים לנחש מילים לפי הצורה הכללית שלהן. מילה מומצאת אי אפשר לנחש, אפשר רק לפענח. כך רואים אם החוק באמת נקלט. כדאי להסביר את זה לתלמיד: "זה לא טריק, זה מבחן לכוח הפענוח שלך".</p>
+
+    <h3>שפה מקרבת: מה אומרים כשיש טעות</h3>
+  </div>
+  <div class="say he" style="margin-top:1mm">
+    <div class="h">במקום…</div><div class="h">אפשר לומר…</div>
+    <div>"לא נכון."</div><div>"כמעט! בוא נקיש את זה ביחד."</div>
+    <div>"כבר למדנו את זה."</div><div>"זה מוכר לך? מה החוק אומר?"</div>
+    <div>"תתרכז."</div><div>"רוצה לקום רגע ולהמשיך בעמידה?"</div>
+    <div>"זה קל."</div><div>"זה חדש, ולכן זה לוקח זמן. וזה בסדר."</div>
+  </div>
+  <div class="foot"><span>LEVEL UP · Book 1</span><span>3</span></div>
+</section>
+
+<!-- ============ LEVEL 1 · p1 RULE ============ -->
+<section class="page lv1">
+  <div class="lvlhead">
+    <div class="num">1</div>
+    <div class="k">Level 1 · Short Vowels</div>
+    <h1>The Vowel<br>Sandwich.</h1>
+    <div class="mission"><b>Mission:</b> Read 3-letter words fast and right. · <span class="he-in">המשימה: לקרוא מילים של 3 אותיות, מהר ונכון.</span></div>
+  </div>
+
+  <div class="sec"><span class="n">1</span><h2>The Rule</h2><span class="heh he-in">החוק</span></div>
+  <div class="box soft">
+    <div class="sandwich">
+      <div class="t">c<small>consonant</small></div><span class="eq">+</span>
+      <div class="t v">a<small>vowel</small></div><span class="eq">+</span>
+      <div class="t">p<small>consonant</small></div><span class="eq">=</span>
+      <div class="t" style="width:30mm">cap</div>
+    </div>
+    <p class="he" style="font-size:10.5pt"><b>כשתנועה תקועה בין שני עיצורים, היא נשמעת קצרה.</b> היא לא אומרת את השם שלה ("אֵיי"), רק צליל קצר ומהיר. בגלל זה זה נקרא סנדוויץ׳: התנועה באמצע, לחוצה משני הצדדים.</p>
+  </div>
+
+  <div class="grid g5" style="margin-bottom:5mm">
+    <div class="vcard"><div class="L">a</div><div class="w">cap</div><div class="h he">כמו <b>אֶ</b> פתוחה</div><div class="tip he">פה פתוח ורחב, כמו כשמופתעים</div></div>
+    <div class="vcard"><div class="L">e</div><div class="w">bed</div><div class="h he">כמו <b>אֶ</b></div><div class="tip he">חיוך קטן, פה חצי פתוח</div></div>
+    <div class="vcard"><div class="L">i</div><div class="w">hit</div><div class="h he">כמו <b>אִ</b> קצרה</div><div class="tip he">קצר וחד. לא "אִיי" ארוך</div></div>
+    <div class="vcard"><div class="L">o</div><div class="w">hot</div><div class="h he">כמו <b>אָ</b></div><div class="tip he">פה פתוח ועגול, כמו אצל הרופא</div></div>
+    <div class="vcard"><div class="L">u</div><div class="w">fun</div><div class="h he">כמו <b>אַ</b> רפויה</div><div class="tip he">צליל עצלן, כמו "אַה?"</div></div>
+  </div>
+
+  <div class="grid g2" style="gap:5mm">
+    <div class="box" style="margin:0">
+      <div class="tag">Tap it</div>
+      <p style="font-size:10pt;margin:1mm 0 2mm">Tap one finger for each sound. Then say it fast.</p>
+      <p class="he small" style="margin-bottom:2mm">אצבע לכל צליל, ואז מחברים מהר.</p>
+      <div style="font-size:15pt;font-weight:700;text-align:center;letter-spacing:.06em">h · o · t <span style="color:var(--lvl)">→</span> hot</div>
+      <div style="font-size:15pt;font-weight:700;text-align:center;letter-spacing:.06em;margin-top:1mm">j · e · t <span style="color:var(--lvl)">→</span> jet</div>
+    </div>
+    <div class="box" style="margin:0">
+      <div class="tag">Heart Words ♥ · Level 1</div>
+      <p class="he small" style="margin:1mm 0 3mm">לא מפענחים. מכירים בעל-פה.</p>
+      <div class="heart"><span>the</span><span>a</span><span>I</span><span>is</span><span>to</span><span>you</span><span>are</span><span>do</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>LEVEL UP · Level 1 · Short Vowels</span><span>4</span></div>
+</section>
+
+<!-- ============ LEVEL 1 · p2 EAR + SORT ============ -->
+<section class="page lv1">
+  <div class="topbar"><span class="chip lvl">Level 1</span><span class="small">Short Vowels</span></div>
+
+  <div class="sec"><span class="n">2</span><h2>Ear Check</h2><span class="heh he-in">בדיקת אוזן</span></div>
+  <div class="inst">Your teacher says <b>one</b> word. Circle it. · <span class="he-in">המורה אומר מילה אחת מכל זוג. מקיפים אותה.</span></div>
+  <div class="grid g4" style="margin-bottom:6mm">
+    <div class="pair"><span>cap</span><span>cup</span></div>
+    <div class="pair"><span>bed</span><span>bad</span></div>
+    <div class="pair"><span>pin</span><span>pen</span></div>
+    <div class="pair"><span>hot</span><span>hut</span></div>
+    <div class="pair"><span>bit</span><span>bet</span></div>
+    <div class="pair"><span>fan</span><span>fun</span></div>
+    <div class="pair"><span>top</span><span>tip</span></div>
+    <div class="pair"><span>mud</span><span>mad</span></div>
+  </div>
+
+  <div class="sec"><span class="n">3</span><h2>Sound Sort</h2><span class="heh he-in">מיון צלילים</span></div>
+  <div class="inst">Read each word. Write it under its vowel. · <span class="he-in">קוראים כל מילה וכותבים אותה בעמודה של התנועה שלה.</span></div>
+  <div class="box gray" style="padding:3.5mm">
+    <div class="bank">
+      <span>map</span><span>jet</span><span>win</span><span>job</span><span>gum</span><span>tag</span><span>pen</span><span>fix</span>
+      <span>box</span><span>bus</span><span>van</span><span>web</span><span>lip</span><span>pot</span><span>cut</span>
+    </div>
+  </div>
+  <div class="grid g5" style="gap:2.5mm">
+    <div class="sortcol"><div class="hd">a</div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
+    <div class="sortcol"><div class="hd">e</div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
+    <div class="sortcol"><div class="hd">i</div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
+    <div class="sortcol"><div class="hd">o</div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
+    <div class="sortcol"><div class="hd">u</div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
+  </div>
+
+  <div class="box soft" style="margin-top:6mm">
+    <div class="tag">Bonus · e or i?</div>
+    <p class="he small" style="margin:1mm 0 3mm">הזוג הכי מבלבל לדוברי עברית. משלימים e או i, ואז קוראים בקול.</p>
+    <div class="grid g4" style="font-size:14pt;font-weight:500;text-align:center">
+      <div>p _ n <span class="small he-in">(עט)</span></div>
+      <div>p _ n <span class="small he-in">(סיכה)</span></div>
+      <div>b _ d <span class="small he-in">(מיטה)</span></div>
+      <div>s _ t <span class="small he-in">(לשבת)</span></div>
+      <div>t _ n <span class="small he-in">(עשר)</span></div>
+      <div>w _ n <span class="small he-in">(לנצח)</span></div>
+      <div>n _ t <span class="small he-in">(רשת)</span></div>
+      <div>l _ d <span class="small he-in">(מכסה)</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>LEVEL UP · Level 1 · Short Vowels</span><span>5</span></div>
+</section>
+
+<!-- ============ LEVEL 1 · p3 CHAINS ============ -->
+<section class="page lv1">
+  <div class="topbar"><span class="chip lvl">Level 1</span><span class="small">Short Vowels</span></div>
+  <div class="sec"><span class="n">4</span><h2>Word Chains</h2><span class="heh he-in">שרשרת מילים</span></div>
+  <div class="inst">Change <b>ONE</b> letter each time. Use the clue. · <span class="he-in">בכל שלב משנים אות אחת בלבד. הרמז בעברית עוזר.</span></div>
+
+  <div class="grid g2" style="gap:7mm;margin-bottom:6mm">
+    <div class="ladder">
+      <div class="tag" style="margin-bottom:1mm">Chain A</div>
+      <div class="rung start"><span class="i">GO</span><div class="b">cat</div><span class="he-in small">חתול</span></div>
+      <div class="rung"><span class="i">1</span><div class="b"></div><span class="he-in small">לחתוך (תנועה)</span></div>
+      <div class="rung"><span class="i">2</span><div class="b"></div><span class="he-in small">צריף (אות ראשונה)</span></div>
+      <div class="rung"><span class="i">3</span><div class="b"></div><span class="he-in small">חם (תנועה)</span></div>
+      <div class="rung"><span class="i">4</span><div class="b"></div><span class="he-in small">לקפץ (אות אחרונה)</span></div>
+      <div class="rung"><span class="i">5</span><div class="b"></div><span class="he-in small">הכי טוב / למעלה</span></div>
+      <div class="rung"><span class="i">6</span><div class="b"></div><span class="he-in small">טיפ (תנועה)</span></div>
+      <div class="rung"><span class="i">7</span><div class="b"></div><span class="he-in small">רוכסן (אות ראשונה)</span></div>
+    </div>
+    <div class="ladder">
+      <div class="tag" style="margin-bottom:1mm">Chain B</div>
+      <div class="rung start"><span class="i">GO</span><div class="b">bed</div><span class="he-in small">מיטה</span></div>
+      <div class="rung"><span class="i">1</span><div class="b"></div><span class="he-in small">רע (תנועה)</span></div>
+      <div class="rung"><span class="i">2</span><div class="b"></div><span class="he-in small">תיק (אות אחרונה)</span></div>
+      <div class="rung"><span class="i">3</span><div class="b"></div><span class="he-in small">גדול (תנועה)</span></div>
+      <div class="rung"><span class="i">4</span><div class="b"></div><span class="he-in small">באג / חרק (תנועה)</span></div>
+      <div class="rung"><span class="i">5</span><div class="b"></div><span class="he-in small">אוטובוס (אות אחרונה)</span></div>
+      <div class="rung"><span class="i">6</span><div class="b"></div><span class="he-in small">אבל (אות אחרונה)</span></div>
+    </div>
+  </div>
+
+  <div class="box">
+    <div class="tag">Fill the vowel</div>
+    <p class="inst" style="margin:1mm 0 3mm">Write the missing vowel. Then read the sentence out loud. · <span class="he-in">משלימים את התנועה וקוראים בקול.</span></p>
+    <div style="font-size:13.5pt;line-height:2.25">
+      1.&nbsp; It is h <span class="blank" style="min-width:7mm"></span> t. Get a c <span class="blank" style="min-width:7mm"></span> p.<br>
+      2.&nbsp; I r <span class="blank" style="min-width:7mm"></span> n to the b <span class="blank" style="min-width:7mm"></span> s.<br>
+      3.&nbsp; The f <span class="blank" style="min-width:7mm"></span> ns are m <span class="blank" style="min-width:7mm"></span> d.<br>
+      4.&nbsp; Can you f <span class="blank" style="min-width:7mm"></span> x my l <span class="blank" style="min-width:7mm"></span> p t <span class="blank" style="min-width:7mm"></span> p?<br>
+      5.&nbsp; I got a j <span class="blank" style="min-width:7mm"></span> b. It is f <span class="blank" style="min-width:7mm"></span> n!<br>
+      6.&nbsp; We can w <span class="blank" style="min-width:7mm"></span> n! Y <span class="blank" style="min-width:7mm"></span> s!
+    </div>
+    <p class="small" style="margin-top:1mm">💡 laptop = lap + top · <span class="he-in">שני סנדוויצ׳ים במילה אחת</span></p>
+  </div>
+  <div class="foot"><span>LEVEL UP · Level 1 · Short Vowels</span><span>6</span></div>
+</section>
+
+<!-- ============ LEVEL 1 · p4 CODE + SPEED ============ -->
+<section class="page lv1">
+  <div class="topbar"><span class="chip lvl">Level 1</span><span class="small">Short Vowels</span></div>
+  <div class="sec"><span class="n">5</span><h2>Code Words</h2><span class="heh he-in">מילים בקוד</span></div>
+  <div class="inst">Read each word out loud. Is it <b>Real</b> or <b>Code</b> (made-up)? Circle R or C. · <span class="he-in">קוראים בקול. מילה אמיתית (R) או מומצאת (C)?</span></div>
+  <div class="box soft" style="padding:3mm 4mm;margin-bottom:3mm">
+    <p class="he" style="font-size:9.8pt">🔐 למה מילים מומצאות? כי אי אפשר לנחש אותן. אם קראת "zat" נכון, זו ההוכחה שהחוק אצלך בראש.</p>
+  </div>
+  <div class="rc" style="margin-bottom:7mm">
+    <div><b>fan</b><em>R · C</em></div><div><b>mip</b><em>R · C</em></div><div><b>ten</b><em>R · C</em></div><div><b>lom</b><em>R · C</em></div>
+    <div><b>bug</b><em>R · C</em></div><div><b>vup</b><em>R · C</em></div><div><b>jet</b><em>R · C</em></div><div><b>sib</b><em>R · C</em></div>
+    <div><b>hum</b><em>R · C</em></div><div><b>dax</b><em>R · C</em></div><div><b>pod</b><em>R · C</em></div><div><b>rof</b><em>R · C</em></div>
+    <div><b>kit</b><em>R · C</em></div><div><b>nez</b><em>R · C</em></div><div><b>gum</b><em>R · C</em></div><div><b>yat</b><em>R · C</em></div>
+  </div>
+
+  <div class="sec"><span class="n">6</span><h2>Speed Round</h2><span class="heh he-in">סבב מהירות</span></div>
+  <div class="inst">Read across ← → as fast as you can. Your teacher times you. Beat <b>your own</b> time. · <span class="he-in">קוראים בשורות, מהר ככל האפשר. מתחרים רק בעצמך.</span></div>
+  <div class="speed">
+    <span>hat</span><span>pet</span><span>sit</span><span>log</span><span>cup</span><span>bag</span>
+    <span>hen</span><span>kid</span><span>mom</span><span>rub</span><span>sad</span><span>vet</span>
+    <span>lip</span><span>dot</span><span>nut</span><span>jam</span><span>leg</span><span>pig</span>
+    <span>fox</span><span>sun</span><span>can</span><span>wet</span><span>mix</span><span>rot</span>
+    <span>hug</span><span>pal</span><span>yes</span><span>dig</span><span>cop</span><span>tub</span>
+  </div>
+  <div class="tries">
+    <div>TRY 1 ⏱<br><span style="font-weight:400" class="small">____ sec</span></div>
+    <div>TRY 2 ⏱<br><span style="font-weight:400" class="small">____ sec</span></div>
+    <div>TRY 3 ⏱<br><span style="font-weight:400" class="small">____ sec</span></div>
+  </div>
+  <p class="he small" style="margin-top:3mm">🎯 שיפור של 5 שניות = הצלחה. הכי חשוב: לקרוא נכון, ורק אחר כך מהר.</p>
+  <div class="foot"><span>LEVEL UP · Level 1 · Short Vowels</span><span>7</span></div>
+</section>
+
+<!-- ============ LEVEL 1 · p5 REAL LIFE ============ -->
+<section class="page lv1">
+  <div class="topbar"><span class="chip lvl">Level 1</span><span class="small">Short Vowels</span></div>
+  <div class="sec"><span class="n">7</span><h2>Real Life: The Chat</h2><span class="heh he-in">קריאה מהחיים</span></div>
+  <div class="inst">Read the chat. Then read it again with your teacher: <b>you are Liv.</b> · <span class="he-in">קוראים, ואז קוראים שוב בתפקידים. אתה ליב.</span></div>
+
+  <div style="display:grid;grid-template-columns:86mm 1fr;gap:7mm;align-items:start">
+    <div class="phone"><div class="scr">
+      <div class="ttl">MAX 🎧</div>
+      <div class="msg l"><span class="who">MAX</span>Yo! Are you up?</div>
+      <div class="msg r"><span class="who">LIV</span>Yep. I am in bed. lol</div>
+      <div class="msg l"><span class="who">MAX</span>Get up! The bus is at 10.</div>
+      <div class="msg r"><span class="who">LIV</span>The bus to the big gig?</div>
+      <div class="msg l"><span class="who">MAX</span>Yes! Do not nap!!</div>
+      <div class="msg r"><span class="who">LIV</span>I will not nap. I will run!</div>
+      <div class="msg l"><span class="who">MAX</span>Get a hot dog 4 me 😅</div>
+      <div class="msg r"><span class="who">LIV</span>Ha! Get it. I am not your mom.</div>
+      <div class="msg l"><span class="who">MAX</span>ok ok. At the bus. 10. Yes?</div>
+      <div class="msg r"><span class="who">LIV</span>Bet! 🔥</div>
+    </div></div>
+
+    <div>
+      <div class="q"><b class="qn">1</b>Where is Liv?
+        <div class="opts" style="margin-top:1.5mm"><span>in bed</span><span>on the bus</span><span>at the gig</span></div></div>
+      <div class="q"><b class="qn">2</b>The bus is at…
+        <div class="opts" style="margin-top:1.5mm"><span>6</span><span>10</span><span>2</span></div></div>
+      <div class="q"><b class="qn">3</b>Max wants a…
+        <div class="opts" style="margin-top:1.5mm"><span>hot dog</span><span>cap</span><span>bag</span></div></div>
+      <div class="q"><b class="qn">4</b>Is Liv Max's mom? 😄
+        <div class="opts" style="margin-top:1.5mm"><span>Yes</span><span>No</span></div></div>
+      <div class="q"><b class="qn">5</b>What does <b>"Bet!"</b> mean here? <span class="he-in small">מה הכוונה?</span>
+        <div class="line"></div></div>
+      <div class="q"><b class="qn">6</b>Find <b>3</b> words with short <b>u</b>.
+        <div class="grid g3" style="margin-top:1mm"><div class="line"></div><div class="line"></div><div class="line"></div></div></div>
+    </div>
+  </div>
+
+  <div class="box soft" style="margin-top:6mm">
+    <div class="tag">Your turn · Reply to Max</div>
+    <p class="he small" style="margin:1mm 0 2mm">כותבים הודעה אחת חזרה למקס. אפשר להשתמש במילים מהעמוד.</p>
+    <div class="line"></div><div class="line"></div>
+  </div>
+  <div class="foot"><span>LEVEL UP · Level 1 · Short Vowels</span><span>8</span></div>
+</section>
+
+<!-- ============ LEVEL 1 · p6 VOCAB + CHECK ============ -->
+<section class="page lv1">
+  <div class="topbar"><span class="chip lvl">Level 1</span><span class="small">Short Vowels</span></div>
+  <div class="sec"><span class="n">8</span><h2>Vocab Drop</h2><span class="heh he-in">מילים שאנשים באמת אומרים</span></div>
+  <table class="vocab">
+    <tr><td>app</td><td class="heb">אפליקציה</td><td class="ex">I got a new app.</td></tr>
+    <tr><td>gig</td><td class="heb">הופעה / עבודה זמנית</td><td class="ex">The gig is at ten.</td></tr>
+    <tr><td>fan</td><td class="heb">אוהד, מעריץ</td><td class="ex">I am a big fan of Maccabi Haifa.</td></tr>
+    <tr><td>hit</td><td class="heb">להיט / להכות</td><td class="ex">This song is a big hit.</td></tr>
+    <tr><td>job</td><td class="heb">עבודה</td><td class="ex">I got a job at the mall.</td></tr>
+    <tr><td>fit</td><td class="heb">בכושר / מתאים</td><td class="ex">He is fit. He runs a lot.</td></tr>
+    <tr><td>mad</td><td class="heb">כועס</td><td class="ex">Mom is mad at me. Again.</td></tr>
+    <tr><td>bet<span class="slang">SLANG</span></td><td class="heb">סגור! / בטוח!</td><td class="ex">"At the bus at 10?" "Bet!"</td></tr>
+    <tr><td>lit<span class="slang">SLANG</span></td><td class="heb">מטורף, אש</td><td class="ex">The gig was lit!</td></tr>
+  </table>
+  <div class="grid g2" style="gap:5mm;margin:3mm 0 5mm">
+    <div class="box" style="margin:0">
+      <div class="tag">Make it yours</div>
+      <p class="he small" style="margin:1mm 0 1mm">משפט אחד על החיים שלך, עם מילה מהרשימה.</p>
+      <div class="line"></div><div class="line"></div>
+    </div>
+    <div class="box" style="margin:0">
+      <div class="tag">My Words · המילון שלי</div>
+      <p class="he small" style="margin:1mm 0 1mm">מילה שאני רוצה לזכור (מכל מקום):</p>
+      <div class="line"></div><div class="line"></div>
+    </div>
+  </div>
+
+  <div class="sec"><span class="n">9</span><h2>Check Yourself</h2><span class="heh he-in">בודק את עצמי</span></div>
+  <div class="scale hd"><div>I can…</div><div>On it 🌱</div><div>Getting there</div><div>Got it 💪</div></div>
+  <div class="scale"><div>read 3-letter words with short vowels.</div><div class="c"><span class="check"></span></div><div class="c"><span class="check"></span></div><div class="c"><span class="check"></span></div></div>
+  <div class="scale"><div>hear the difference: <b>e</b> / <b>i</b>, <b>a</b> / <b>u</b>.</div><div class="c"><span class="check"></span></div><div class="c"><span class="check"></span></div><div class="c"><span class="check"></span></div></div>
+  <div class="scale"><div>read the Heart Words ♥ without stopping.</div><div class="c"><span class="check"></span></div><div class="c"><span class="check"></span></div><div class="c"><span class="check"></span></div></div>
+  <div class="scale" style="margin-bottom:4mm"><div>use 3 new words in a sentence.</div><div class="c"><span class="check"></span></div><div class="c"><span class="check"></span></div><div class="c"><span class="check"></span></div></div>
+
+  <div class="badge">
+    <div class="medal"><small>LEVEL</small><b>1</b><small>DONE</small></div>
+    <div style="flex:1">
+      <div style="font-family:Rubik;font-weight:900;font-size:15pt">Vowel Sandwich: unlocked.</div>
+      <p class="he small" style="margin:1mm 0 2mm">דבר אחד שהלך לי טוב בשלב הזה:</p>
+      <div class="line" style="height:7mm"></div>
+    </div>
+  </div>
+  <div class="foot"><span>LEVEL UP · Level 1 · Short Vowels</span><span>9</span></div>
+</section>
+
+<!-- ============ LEVEL 2 · p1 RULE ============ -->
+<section class="page lv2">
+  <div class="lvlhead">
+    <div class="num">2</div>
+    <div class="k">Level 2 · Two-Letter Teams</div>
+    <h1>2 letters.<br>1 sound.</h1>
+    <div class="mission"><b>Mission:</b> Spot the team and read it as ONE sound. · <span class="he-in">המשימה: לזהות את הצמד ולקרוא אותו כצליל אחד.</span></div>
+  </div>
+
+  <div class="sec"><span class="n">1</span><h2>The Rule</h2><span class="heh he-in">החוק</span></div>
+  <div class="box soft" style="padding:3.5mm 4mm">
+    <p class="he" style="font-size:10.5pt"><b>יש אותיות שכשהן עומדות יחד הן נהיות קבוצה עם צליל חדש לגמרי.</b> s לבד נשמעת "ס", h לבד נשמעת "ה", אבל <b>sh</b> יחד נשמעת "ש". בהקשה, צמד = <b>הקשה אחת</b>: sh · i · p = 3 הקשות.</p>
+  </div>
+
+  <div class="grid g2" style="gap:3mm;margin-bottom:4mm">
+    <div class="dg"><div class="L">sh</div><div><div class="ws">ship · shop · cash · fish</div><div class="h he">נשמע כמו <b>ש</b></div><div class="body he">✋ תנועה: אצבע על השפתיים, "ששש"</div></div></div>
+    <div class="dg"><div class="L">ch</div><div><div class="ws">chat · chip · rich · much</div><div class="h he">נשמע כמו <b>צ׳</b> (כמו צ׳יפס)</div><div class="body he">✋ תנועה: יד "חותכת" באוויר, צ׳!</div></div></div>
+    <div class="dg"><div class="L">th</div><div><div class="ws">thin · math · this · that</div><div class="h he">אין כזה בעברית! <b>לשון בין השיניים</b></div><div class="body he">✋ לשון בחוץ ונושפים (thin), או מזמזמים (this)</div></div></div>
+    <div class="dg"><div class="L">ck</div><div><div class="ws">back · kick · sick · lock</div><div class="h he">נשמע כמו <b>ק</b>, רק בסוף מילה, אחרי תנועה קצרה</div><div class="body he">✋ שתי אותיות, צליל אחד: "ק" אחד</div></div></div>
+    <div class="dg"><div class="L">wh</div><div><div class="ws">when · which · whip</div><div class="h he">נשמע כמו <b>W</b> (וו), ולא כמו v</div><div class="body he">✋ שפתיים עגולות, כמו לנשוף על נר</div></div></div>
+    <div class="dg"><div class="L">ph</div><div><div class="ws">phone · photo · graph</div><div class="h he">נשמע כמו <b>f</b> (פ רכה)</div><div class="body he">✋ שיניים עליונות על השפה התחתונה</div></div></div>
+  </div>
+
+  <div class="grid g2" style="gap:5mm">
+    <div class="box" style="margin:0">
+      <div class="tag">Tap it · count the sounds</div>
+      <div style="font-size:13.5pt;font-weight:700;margin-top:2mm;line-height:1.8">
+        sh · o · p <span style="color:var(--lvl)">= 3</span><br>
+        m · a · th <span style="color:var(--lvl)">= 3</span><br>
+        ch · i · ck <span style="color:var(--lvl)">= 3 </span><span class="small" style="font-weight:400">(5 letters!)</span>
+      </div>
+    </div>
+    <div class="box" style="margin:0">
+      <div class="tag">Heart Words ♥ · Level 2</div>
+      <p class="he small" style="margin:1mm 0 3mm">יש בהן צמדים, אבל התנועה "משקרת". לומדים בלב.</p>
+      <div class="heart"><span>what</span><span>who</span><span>was</span><span>they</span><span>said</span><span>want</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>LEVEL UP · Level 2 · Two-Letter Teams</span><span>10</span></div>
+</section>
+
+<!-- ============ LEVEL 2 · p2 EAR + SORT ============ -->
+<section class="page lv2">
+  <div class="topbar"><span class="chip lvl">Level 2</span><span class="small">Two-Letter Teams</span></div>
+  <div class="sec"><span class="n">2</span><h2>Ear Check</h2><span class="heh he-in">בדיקת אוזן</span></div>
+  <div class="inst">Your teacher says <b>one</b> word. Circle it. · <span class="he-in">המורה אומר מילה אחת מכל זוג. מקיפים אותה.</span></div>
+  <div class="grid g4" style="margin-bottom:6mm">
+    <div class="pair"><span>ship</span><span>chip</span></div>
+    <div class="pair"><span>shop</span><span>chop</span></div>
+    <div class="pair"><span>tin</span><span>thin</span></div>
+    <div class="pair"><span>cat</span><span>chat</span></div>
+    <div class="pair"><span>sip</span><span>ship</span></div>
+    <div class="pair"><span>sell</span><span>shell</span></div>
+    <div class="pair"><span>wit</span><span>with</span></div>
+    <div class="pair"><span>mass</span><span>math</span></div>
+  </div>
+
+  <div class="sec"><span class="n">3</span><h2>Sound Sort</h2><span class="heh he-in">מיון צלילים</span></div>
+  <div class="inst">Find the team in each word. Write the word in the right box. · <span class="he-in">מוצאים את הצמד וכותבים את המילה בתיבה הנכונה.</span></div>
+  <div class="box gray" style="padding:3.5mm">
+    <div class="bank">
+      <span>shop</span><span>chin</span><span>math</span><span>back</span><span>when</span><span>wish</span><span>rich</span><span>then</span>
+      <span>sick</span><span>which</span><span>shed</span><span>much</span><span>bath</span><span>rock</span><span>chat</span><span>whip</span>
+    </div>
+  </div>
+  <div class="grid g5" style="gap:2.5mm">
+    <div class="sortcol"><div class="hd">sh</div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
+    <div class="sortcol"><div class="hd">ch</div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
+    <div class="sortcol"><div class="hd">th</div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
+    <div class="sortcol"><div class="hd">ck</div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
+    <div class="sortcol"><div class="hd">wh</div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
+  </div>
+
+  <div class="box soft" style="margin-top:6mm">
+    <div class="tag">Start or end?</div>
+    <p class="he small" style="margin:1mm 0 3mm">איפה הצמד: בהתחלה (S) או בסוף (E)? מקיפים.</p>
+    <div class="rc">
+      <div><b>fish</b><em>S · E</em></div><div><b>chip</b><em>S · E</em></div><div><b>with</b><em>S · E</em></div><div><b>shut</b><em>S · E</em></div>
+      <div><b>kick</b><em>S · E</em></div><div><b>thin</b><em>S · E</em></div><div><b>much</b><em>S · E</em></div><div><b>when</b><em>S · E</em></div>
+    </div>
+  </div>
+  <div class="foot"><span>LEVEL UP · Level 2 · Two-Letter Teams</span><span>11</span></div>
+</section>
+
+<!-- ============ LEVEL 2 · p3 BUILD ============ -->
+<section class="page lv2">
+  <div class="topbar"><span class="chip lvl">Level 2</span><span class="small">Two-Letter Teams</span></div>
+  <div class="sec"><span class="n">4</span><h2>Word Builder</h2><span class="heh he-in">בונים מילים</span></div>
+  <div class="inst">Take a start + an end. How many <b>real</b> words can you build? Goal: 10. · <span class="he-in">מחברים התחלה וסוף. כמה מילים אמיתיות אפשר לבנות? היעד: 10.</span></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin-bottom:3mm">
+    <div class="box soft" style="margin:0;text-align:center">
+      <div class="tag">Start</div>
+      <div style="font-size:17pt;font-weight:700;margin-top:1.5mm">sh &nbsp; ch &nbsp; th &nbsp; wh</div>
+    </div>
+    <div class="box" style="margin:0;text-align:center">
+      <div class="tag">End</div>
+      <div style="font-size:17pt;font-weight:700;margin-top:1.5mm;white-space:nowrap">-ip &nbsp;-op &nbsp;-at &nbsp;-in &nbsp;-en</div>
+    </div>
+  </div>
+  <div class="grid g4" style="gap:3mm 6mm;margin-bottom:8mm">
+    <div class="line" style="height:10mm"></div>    <div class="line" style="height:10mm"></div>    <div class="line" style="height:10mm"></div>    <div class="line" style="height:10mm"></div>    <div class="line" style="height:10mm"></div>    <div class="line" style="height:10mm"></div>    <div class="line" style="height:10mm"></div>    <div class="line" style="height:10mm"></div>    <div class="line" style="height:10mm"></div>    <div class="line" style="height:10mm"></div>    <div class="line" style="height:10mm"></div>    <div class="line" style="height:10mm"></div>
+  </div>
+
+  <div class="box">
+    <div class="tag">Pick the team · sh · ch · th · ck · wh</div>
+    <p class="inst" style="margin:1mm 0 2mm">Fill in the team. Then read it out loud. · <span class="he-in">משלימים את הצמד וקוראים בקול.</span></p>
+    <div style="font-size:13.5pt;line-height:2.2">
+      1.&nbsp; I have no ca <span class="blank"></span> .<br>
+      2.&nbsp; Let me <span class="blank"></span> eck my phone.<br>
+      3.&nbsp; I am so si <span class="blank"></span> of ma <span class="blank"></span> !<br>
+      4.&nbsp; Can we <span class="blank"></span> at on WhatsApp?<br>
+      5.&nbsp; <span class="blank"></span> is song is a hit!<br>
+      6.&nbsp; Fi <span class="blank"></span> and <span class="blank"></span> ips, pls.<br>
+      7.&nbsp; I will be ba <span class="blank"></span> at ten.<br>
+      8.&nbsp; <span class="blank"></span> en is the gig?
+    </div>
+  </div>
+  <div class="foot"><span>LEVEL UP · Level 2 · Two-Letter Teams</span><span>12</span></div>
+</section>
+
+<!-- ============ LEVEL 2 · p4 CODE + SPEED ============ -->
+<section class="page lv2">
+  <div class="topbar"><span class="chip lvl">Level 2</span><span class="small">Two-Letter Teams</span></div>
+  <div class="sec"><span class="n">5</span><h2>Code Words</h2><span class="heh he-in">מילים בקוד</span></div>
+  <div class="inst">Read out loud. <b>Real</b> or <b>Code</b>? Circle R or C. · <span class="he-in">קוראים בקול. אמיתית (R) או מומצאת (C)?</span></div>
+  <div class="rc" style="margin-bottom:4mm">
+    <div><b>shap</b><em>R · C</em></div><div><b>shut</b><em>R · C</em></div><div><b>thob</b><em>R · C</em></div><div><b>chop</b><em>R · C</em></div>
+    <div><b>chig</b><em>R · C</em></div><div><b>them</b><em>R · C</em></div><div><b>whep</b><em>R · C</em></div><div><b>luck</b><em>R · C</em></div>
+    <div><b>jick</b><em>R · C</em></div><div><b>moth</b><em>R · C</em></div><div><b>phum</b><em>R · C</em></div><div><b>whip</b><em>R · C</em></div>
+    <div><b>shud</b><em>R · C</em></div><div><b>dash</b><em>R · C</em></div><div><b>cheth</b><em>R · C</em></div><div><b>neck</b><em>R · C</em></div>
+  </div>
+  <div class="box soft" style="padding:3mm 4mm;margin-bottom:7mm">
+    <div class="tag">Invent one</div>
+    <p class="he small" style="margin-top:1mm">ממציאים מילת קוד משלך עם צמד, ונותנים למורה לקרוא אותה. 😏 &nbsp; My code word: <span class="blank" style="min-width:30mm"></span></p>
+  </div>
+
+  <div class="sec"><span class="n">6</span><h2>Speed Round</h2><span class="heh he-in">סבב מהירות</span></div>
+  <div class="inst">Read across. Beat <b>your own</b> time. · <span class="he-in">קוראים בשורות. מתחרים רק בעצמך.</span></div>
+  <div class="speed">
+    <span>ship</span><span>chat</span><span>this</span><span>back</span><span>when</span><span>cash</span>
+    <span>much</span><span>with</span><span>sick</span><span>shop</span><span>chin</span><span>that</span>
+    <span>lock</span><span>wish</span><span>rich</span><span>then</span><span>kick</span><span>shut</span>
+    <span>chip</span><span>math</span><span>neck</span><span>which</span><span>fish</span><span>chop</span>
+    <span>thin</span><span>duck</span><span>shed</span><span>such</span><span>bath</span><span>whip</span>
+  </div>
+  <div class="tries">
+    <div>TRY 1 ⏱<br><span style="font-weight:400" class="small">____ sec</span></div>
+    <div>TRY 2 ⏱<br><span style="font-weight:400" class="small">____ sec</span></div>
+    <div>TRY 3 ⏱<br><span style="font-weight:400" class="small">____ sec</span></div>
+  </div>
+  <p class="he small" style="margin-top:3mm">📈 השיא שלי משלב 1 היה: ____ שניות. גם כשהמילים קשות יותר, אני עדיין מתקדם.</p>
+  <div class="foot"><span>LEVEL UP · Level 2 · Two-Letter Teams</span><span>13</span></div>
+</section>
+
+<!-- ============ LEVEL 2 · p5 REAL LIFE ============ -->
+<section class="page lv2">
+  <div class="topbar"><span class="chip lvl">Level 2</span><span class="small">Two-Letter Teams</span></div>
+  <div class="sec"><span class="n">7</span><h2>Real Life: Get the Job</h2><span class="heh he-in">קריאה מהחיים</span></div>
+  <div class="inst">Read the job ad. Words with <span class="star">*</span> are from later levels. Look at Word Help. · <span class="he-in">מילים עם כוכבית מופיעות ב"עזרה" למטה.</span></div>
+
+  <div class="ad" style="margin-bottom:5mm">
+    <div class="hd"><b>FISH &amp; CHIP SHOP</b><small>HAIFA BAY · JOBS</small></div>
+    <div class="bd">
+      <div class="hook">Can you chop? Can you chat?<br>Then this job is for you!</div>
+      <ul>
+        <li><b>Shifts:</b> Sun, Mon, Wed · 4 pm – 10 pm</li>
+        <li><b>You will:</b> chop fish, fill bags with chips, and get the cash.</li>
+        <li><b>You must:</b> be fun, be quick<span class="star">*</span>, and not get sick of fish. lol</li>
+        <li><b>Pay:</b> 40 ₪ an hour<span class="star">*</span> + tips</li>
+        <li><b>Text Josh</b> and tell him which shift you want.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid g2" style="gap:6mm">
+    <div>
+      <div class="q"><b class="qn">1</b>What is the job?
+        <div class="opts" style="margin-top:1.5mm"><span>chop fish</span><span>fix phones</span><span>wash dogs</span></div></div>
+      <div class="q"><b class="qn">2</b>Which days? <div class="line"></div></div>
+      <div class="q"><b class="qn">3</b>Pay for 1 hour: <span class="blank"></span> ₪</div>
+      <div class="q"><b class="qn">4</b>Who do you text? <span class="blank" style="min-width:26mm"></span></div>
+    </div>
+    <div>
+      <div class="q"><b class="qn">5</b>Find <b>6</b> team words in the ad:
+        <div class="grid g3" style="margin-top:1mm"><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div></div>
+      <div class="box gray" style="padding:2.5mm 3mm;margin:2mm 0 0">
+        <div class="tag" style="color:var(--ink)">Word Help ★</div>
+        <div class="grid g2" style="font-size:9.5pt;gap:.5mm 3mm;margin-top:1mm"><div><b>quick</b> = <span class="he-in">מהיר</span></div><div><b>hour</b> = <span class="he-in">שעה</span></div><div><b>shift</b> = <span class="he-in">משמרת</span></div><div><b>tips</b> = <span class="he-in">טיפים</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="box soft" style="margin-top:4mm">
+    <div class="tag">Your turn · Text Josh</div>
+    <div style="font-size:12pt;line-height:2.25;margin-top:1mm">
+      Hi Josh! I am <span class="blank" style="min-width:32mm"></span>. I can <span class="blank" style="min-width:32mm"></span>.<br>
+      I want the <span class="blank" style="min-width:22mm"></span> shift. I am / am not sick of fish. 😄
+    </div>
+    <p class="he small" style="margin-top:1mm">💬 הייתי לוקח את העבודה הזאת? כן / לא, כי… (אפשר לענות בעל-פה)</p>
+  </div>
+  <div class="foot"><span>LEVEL UP · Level 2 · Two-Letter Teams</span><span>14</span></div>
+</section>
+
+<!-- ============ LEVEL 2 · p6 VOCAB + CHECK ============ -->
+<section class="page lv2">
+  <div class="topbar"><span class="chip lvl">Level 2</span><span class="small">Two-Letter Teams</span></div>
+  <div class="sec"><span class="n">8</span><h2>Vocab Drop</h2><span class="heh he-in">מילים שאנשים באמת אומרים</span></div>
+  <table class="vocab">
+    <tr><td>cash</td><td class="heb">מזומן</td><td class="ex">Cash or app? I pay with cash.</td></tr>
+    <tr><td>chat</td><td class="heb">לפטפט, צ׳אט</td><td class="ex">Can we chat after class?</td></tr>
+    <tr><td>check</td><td class="heb">לבדוק</td><td class="ex">Let me check my phone.</td></tr>
+    <tr><td>shift</td><td class="heb">משמרת</td><td class="ex">My shift is 4 to 10.</td></tr>
+    <tr><td>rich</td><td class="heb">עשיר</td><td class="ex">One day I will be rich.</td></tr>
+    <tr><td>math</td><td class="heb">מתמטיקה</td><td class="ex">I have a math test. Ugh.</td></tr>
+    <tr><td>thanks</td><td class="heb">תודה</td><td class="ex">Thanks, bro!</td></tr>
+    <tr><td>which</td><td class="heb">איזה, איזו</td><td class="ex">Which song is this?</td></tr>
+    <tr><td>sick<span class="slang">SLANG</span></td><td class="heb">חולה / מטורף, מגניב</td><td class="ex">I am sick. ≠ That trick is sick!</td></tr>
+  </table>
+  <div class="grid g2" style="gap:5mm;margin:3mm 0 5mm">
+    <div class="box" style="margin:0">
+      <div class="tag">Make it yours</div>
+      <p class="he small" style="margin:1mm 0 1mm">משפט עם <b>sick</b> במשמעות של "מגניב":</p>
+      <div class="line"></div><div class="line"></div>
+    </div>
+    <div class="box" style="margin:0">
+      <div class="tag">My Words · המילון שלי</div>
+      <p class="he small" style="margin:1mm 0 1mm">מילה עם צמד ששמעתי בשיר / סרטון / משחק:</p>
+      <div class="line"></div><div class="line"></div>
+    </div>
+  </div>
+
+  <div class="sec"><span class="n">9</span><h2>Check Yourself</h2><span class="heh he-in">בודק את עצמי</span></div>
+  <div class="scale hd"><div>I can…</div><div>On it 🌱</div><div>Getting there</div><div>Got it 💪</div></div>
+  <div class="scale"><div>spot sh · ch · th · ck · wh · ph in a word.</div><div class="c"><span class="check"></span></div><div class="c"><span class="check"></span></div><div class="c"><span class="check"></span></div></div>
+  <div class="scale"><div>read a team as <b>one</b> sound.</div><div class="c"><span class="check"></span></div><div class="c"><span class="check"></span></div><div class="c"><span class="check"></span></div></div>
+  <div class="scale"><div>say <b>th</b> with my tongue out.</div><div class="c"><span class="check"></span></div><div class="c"><span class="check"></span></div><div class="c"><span class="check"></span></div></div>
+  <div class="scale" style="margin-bottom:4mm"><div>read a real job ad.</div><div class="c"><span class="check"></span></div><div class="c"><span class="check"></span></div><div class="c"><span class="check"></span></div></div>
+
+  <div class="badge">
+    <div class="medal"><small>LEVEL</small><b>2</b><small>DONE</small></div>
+    <div style="flex:1">
+      <div style="font-family:Rubik;font-weight:900;font-size:15pt">Team Player: unlocked.</div>
+      <p class="he small" style="margin:1mm 0 2mm">משהו שהיה קשה לי בהתחלה ועכשיו קל יותר:</p>
+      <div class="line" style="height:7mm"></div>
+    </div>
+  </div>
+  <div class="foot"><span>LEVEL UP · Level 2 · Two-Letter Teams</span><span>15</span></div>
+</section>
+
+<!-- ============ ANSWER KEY ============ -->
+<section class="page lv1">
+  <div class="topbar"><span class="chip">Answer key</span><span class="small he-in">תשובות, למורה</span></div>
+  <div class="grid g2 key" style="gap:8mm">
+    <div class="lv1">
+      <h3>Level 1</h3>
+      <p><b>Sound Sort.</b> a: map, tag, van · e: jet, pen, web · i: win, fix, lip · o: job, box, pot · u: gum, bus, cut</p>
+      <p><b>e or i.</b> pen, pin, bed, sit, ten, win, net, lid</p>
+      <p><b>Chain A.</b> cat → cut → hut → hot → hop → top → tip → zip</p>
+      <p><b>Chain B.</b> bed → bad → bag → big → bug → bus → but</p>
+      <p><b>Fill the vowel.</b> 1 hot, cap · 2 run, bus · 3 fans, mad · 4 fix, laptop · 5 job, fun · 6 win, yes</p>
+      <p><b>Code Words.</b> Real: fan, ten, bug, jet, hum, pod, kit, gum · Code: mip, lom, vup, sib, dax, rof, nez, yat</p>
+      <p><b>The Chat.</b> 1 in bed · 2 10 · 3 hot dog · 4 No · 5 סגור! / בטוח! · 6 up, bus, run</p>
+    </div>
+    <div class="lv2">
+      <h3 style="color:var(--l2)">Level 2</h3>
+      <p><b>Sound Sort.</b> sh: shop, wish, shed · ch: chin, rich, much, chat · th: math, then, bath · ck: back, sick, rock · wh: when, which, whip</p>
+      <p><b>Start or end.</b> fish E · chip S · with E · shut S · kick E · thin S · much E · when S</p>
+      <p><b>Word Builder</b> (examples). ship, chip, whip, shop, chop, chat, that, shin, chin, thin, then, when</p>
+      <p><b>Pick the team.</b> 1 cash · 2 check · 3 sick, math · 4 chat · 5 This · 6 Fish, chips · 7 back · 8 When</p>
+      <p><b>Code Words.</b> Real: shut, chop, them, luck, moth, whip, dash, neck · Code: shap, thob, chig, whep, jick, phum, shud, cheth</p>
+      <p><b>Job Ad.</b> 1 chop fish · 2 Sun, Mon, Wed · 3 40 · 4 Josh · 5 e.g. fish, chip, shop, chop, chat, then, shift, with, cash, sick, which</p>
+    </div>
+  </div>
+  <div class="box gray he" style="margin-top:8mm">
+    <div class="tag" style="color:var(--ink)">הערה לגבי Ear Check</div>
+    <p style="font-size:10pt;margin-top:1mm">המורה בוחר בכל זוג מילה אחת ואומר אותה פעמיים, בקצב טבעי. אם התלמיד טועה, לא מתקנים מיד אלא אומרים את שתי המילים זו אחר זו ומבקשים ממנו לשים לב לפה של המורה. כך האוזן לומדת דרך העין.</p>
+  </div>
+  <div class="foot"><span>LEVEL UP · Book 1</span><span>16</span></div>
+</section>
+
+</body>
+</html>
