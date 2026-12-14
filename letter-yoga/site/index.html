@@ -78,6 +78,7 @@ nav.bar{position:relative;z-index:2;display:flex;align-items:center;gap:10px;pad
 .copy img{width:18px;height:17px}
 .row{display:flex;align-items:center;justify-content:center;gap:14px}
 .say{width:56px;height:56px;border-radius:50%;border:0;background:#fff;box-shadow:0 3px 0 #e7decb;display:grid;place-items:center}
+.copy .credit{display:block;font-size:.75em;opacity:.7}
 .say svg{width:28px;height:28px}
 .say.talk{background:var(--soft);animation:pulse 1.4s ease-in-out infinite}
 @keyframes pulse{50%{transform:scale(1.08)}}
@@ -144,7 +145,7 @@ nav.bar{position:relative;z-index:2;display:flex;align-items:center;gap:10px;pad
  <div class="opts" id="readOpt"><button type="button" data-r="1">בכל אות, אוטומטית</button><button type="button" data-r="0">רק כשלוחצים על הרמקול</button></div>
  <button class="close" id="closeSheet" type="button">סיום</button>
 </div>
-<div class="copy"><img src="assets/gold-mark.png" alt="">© כל הזכויות שמורות לרועי גולדפדר - גולד</div>
+<div class="copy"><img src="assets/gold-mark.png" alt="">© כל הזכויות שמורות לרועי גולדפדר - גולד<small class="credit">קריינות: ElevenLabs</small></div>
 <script>
 {
 const P = [
@@ -272,25 +273,34 @@ paintOpts();
 $('#secs').onclick = e => { const b=e.target.closest('[data-s]'); if(!b) return; ST.secs=+b.dataset.s; save(); paintOpts(); };
 document.querySelectorAll('.mode').forEach(m=>m.onclick = e => { const b=e.target.closest('[data-m]'); if(!b) return; ST.random=+b.dataset.m; save(); paintOpts(); makeOrder(); });
 $('#readOpt').onclick = e => { const b=e.target.closest('[data-r]'); if(!b) return; ST.read=+b.dataset.r; save(); paintOpts(); };
-// ---------- read aloud (built-in speech of the device) ----------
+// ---------- read aloud: recorded calm voice (voice/X.mp3), device speech as fallback ----------
 const TTS = 'speechSynthesis' in window ? window.speechSynthesis : null;
-let talkBtn = null, talkT = null;
+const REC = new Set('ABCDEFGHIJKLMNOPQRSTY'.split(''));   // letters with a recorded narration
+let talkBtn = null, talkT = null, clip = null;
 const voice = lang => (TTS ? TTS.getVoices() : []).find(v => v.lang && v.lang.toLowerCase().startsWith(lang));
-function hush(){ if (TTS) TTS.cancel(); clearTimeout(talkT); if (talkBtn) talkBtn.classList.remove('talk'); talkBtn=null; duck(false); }
+function hush(){ if (TTS) TTS.cancel(); if (clip){ clip.onended=clip.onerror=null; clip.pause(); clip=null; } clearTimeout(talkT); if (talkBtn) talkBtn.classList.remove('talk'); talkBtn=null; duck(false); }
 function speak(n, done){
   hush();
   const [L,name,how] = P[n-1], sec = document.getElementById('s'+n);
-  if (!TTS) { done && done(); return; }
+  if (!REC.has(L) && !TTS) { done && done(); return; }
   talkBtn = sec.querySelector('.say'); talkBtn.classList.add('talk'); duck(true);
-  const en = new SpeechSynthesisUtterance(`${L}. ${name}.`); en.lang='en-US'; en.rate=.8; const ve=voice('en'); if (ve) en.voice=ve;
-  const he = new SpeechSynthesisUtterance(how.replace(/\.\.\./g,',')); he.lang='he-IL'; he.rate=.85; const vh=voice('he'); if (vh) he.voice=vh;
-  let fin=false; const end=()=>{ if (fin) return; fin=true; clearTimeout(talkT); if (talkBtn) talkBtn.classList.remove('talk'); talkBtn=null; duck(false); done && done(); };
-  he.onend = end; he.onerror = end;
-  talkT = setTimeout(end, 2500 + (name.length + how.length) * 110);
-  TTS.speak(en); TTS.speak(he);
+  let fin=false; const end=()=>{ if (fin) return; fin=true; clearTimeout(talkT); clip=null; if (talkBtn) talkBtn.classList.remove('talk'); talkBtn=null; duck(false); done && done(); };
+  const device=()=>{
+    if (!TTS) return end();
+    const en = new SpeechSynthesisUtterance(`${L}. ${name}.`); en.lang='en-US'; en.rate=.8; const ve=voice('en'); if (ve) en.voice=ve;
+    const he = new SpeechSynthesisUtterance(how.replace(/\.\.\./g,',')); he.lang='he-IL'; he.rate=.85; const vh=voice('he'); if (vh) he.voice=vh;
+    he.onend = end; he.onerror = end;
+    talkT = setTimeout(end, 2500 + (name.length + how.length) * 110);
+    TTS.speak(en); TTS.speak(he);
+  };
+  if (!REC.has(L)) return device();
+  const a = clip = new Audio('voice/'+L+'.mp3'); a.volume = 1;
+  a.onended = end;
+  a.onerror = ()=>{ if (clip===a){ clip=null; device(); } };
+  talkT = setTimeout(end, 20000);
+  a.play().catch(()=>{ if (clip===a){ clip=null; device(); } });
 }
 if (TTS) TTS.getVoices();
-if (!TTS) document.querySelectorAll('.say').forEach(b=>b.hidden=true);
 // ---------- pose timer ----------
 let tm = { id:null, left:0, total:0, paused:false, sec:null };
 function paintTimer(){
@@ -316,7 +326,7 @@ function startTimer(n){
 function arrive(n){
   const sec=document.getElementById('s'+n), t=sec.querySelector('.timer');
   t.hidden=!ST.secs; if (ST.secs){ tm.sec=sec; tm.total=tm.left=ST.secs; tm.paused=false; paintTimer(); }
-  if (ST.read && TTS) speak(n, ()=>{ if (cur===n) startTimer(n); });
+  if (ST.read) speak(n, ()=>{ if (cur===n) startTimer(n); });
   else startTimer(n);
 }
 stage.addEventListener('click', e => {
