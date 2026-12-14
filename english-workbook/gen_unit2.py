@@ -271,7 +271,7 @@ body{font-family:"Arimo","Heebo",sans-serif;font-size:11.5pt;line-height:1.45}
 .miss{display:flex;justify-content:space-around;align-items:flex-end;margin-top:3mm}
 .miss > div{display:flex;flex-direction:column;align-items:center;gap:1.5mm}
 .miss small{color:var(--mute);font-size:8.5pt}
-.logo-cover{position:absolute;left:14mm;bottom:20mm;height:22mm;width:auto}
+.logo-cover{position:absolute;left:14mm;bottom:18mm;height:38mm;width:auto}
 .logo-slot{position:absolute;left:14mm;bottom:20mm;width:34mm;height:22mm;border:1.5px dashed #bbb;border-radius:3mm;display:flex;align-items:center;justify-content:center;color:#aaa;font-size:8pt}
 .legend{display:grid;grid-template-columns:repeat(5,1fr);gap:3mm}
 .legend div{border:1.5px solid var(--line);border-radius:4mm;text-align:center;padding:4mm 0 3mm;font-size:10pt}
