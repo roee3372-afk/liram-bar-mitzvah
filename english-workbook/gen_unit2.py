@@ -65,7 +65,7 @@ def header(title, sub, icon=None, lesson=None):
     return f'<div class="hdr"><div><h1>{title}</h1><div class="sub">{sub}</div></div>{left}</div>'
 
 def foot(n):
-    logo = f'<img class="flogo" src="{LOGO}" alt="">' if LOGO else ''
+    logo = f'<img class="flogo" src="{LOGO.replace("gold-logo.png","gold-mark.png")}" alt="גולד">' if LOGO else ''
     return f'<div class="foot"><span class="cr">{COPY}</span><span class="pn">{n}</span><span class="fl">{logo}</span></div>'
 
 def task(n, icon, text, note=''):
@@ -199,7 +199,7 @@ body{font-family:"Arimo","Heebo",sans-serif;font-size:11.5pt;line-height:1.45}
 .foot .cr{text-align:right}
 .foot .pn{text-align:center}
 .foot .fl{text-align:left}
-.flogo{height:8mm;width:auto;vertical-align:middle}
+.flogo{height:7mm;width:auto;vertical-align:middle}
 .howto{background:var(--soft);border-radius:4mm;padding:4mm 6mm;margin-bottom:4mm;font-size:11pt;line-height:1.7}
 .brow{border:1.5px solid var(--line);border-radius:4mm;padding:2.5mm 6mm;display:flex;align-items:center;gap:5mm;margin-bottom:2.5mm;position:relative}
 .brow.first{border:2px solid var(--ink)}
@@ -271,7 +271,7 @@ body{font-family:"Arimo","Heebo",sans-serif;font-size:11.5pt;line-height:1.45}
 .miss{display:flex;justify-content:space-around;align-items:flex-end;margin-top:3mm}
 .miss > div{display:flex;flex-direction:column;align-items:center;gap:1.5mm}
 .miss small{color:var(--mute);font-size:8.5pt}
-.logo-cover{position:absolute;left:14mm;bottom:18mm;height:38mm;width:auto}
+.logo-cover{height:44mm;width:auto;flex:none}
 .logo-slot{position:absolute;left:14mm;bottom:20mm;width:34mm;height:22mm;border:1.5px dashed #bbb;border-radius:3mm;display:flex;align-items:center;justify-content:center;color:#aaa;font-size:8pt}
 .legend{display:grid;grid-template-columns:repeat(5,1fr);gap:3mm}
 .legend div{border:1.5px solid var(--line);border-radius:4mm;text-align:center;padding:4mm 0 3mm;font-size:10pt}
@@ -284,7 +284,7 @@ body{font-family:"Arimo","Heebo",sans-serif;font-size:11.5pt;line-height:1.45}
 pages = []
 
 # ---------- p1 cover ----------
-logo_cover = f'<img class="logo-cover" src="{LOGO}" alt="לוגו">' if LOGO else '<div class="logo-slot">מקום ללוגו</div>'
+logo_cover = f'<img class="logo-cover" src="{LOGO}" alt="גולד">' if LOGO else ''
 path_rows = [
  ('לפני שמתחילים', 'איך עובדים עם החוברת', 2),
  ('חזרה', 'מה כבר למדתי ביחידה 1', 3),
@@ -313,13 +313,15 @@ pages.append(f'''
     <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:1mm"><b style="font-size:13pt">המסלול שלי</b><span style="color:var(--mute);font-size:9pt">סמנו ✓ בכל עמוד שסיימתם</span></div>
     {pr}
   </div>
-  <div class="endbox" style="margin-top:5mm;width:128mm">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8mm;margin-top:6mm">
+  <div class="endbox" style="flex:1">
     <b>בסוף החוברת אני יכול/ה:</b><br>
     ✓ לומר את הצליל של 7 אותיות חדשות<br>
     ✓ לקרוא מילים כמו <span class="en">cat · pen · map</span><br>
     ✓ לקרוא סיפור קצר — <span class="en">I am Dan. I can rap.</span>
   </div>
   {logo_cover}
+  </div>
   {foot(1)}
 </section>''')
 
