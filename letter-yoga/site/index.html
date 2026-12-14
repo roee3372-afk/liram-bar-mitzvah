@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>יוגה אותיות</title>
+<meta name="claude:search" content="מצגת יוגה של האלף־בית האנגלי לילדים: כל אות במסך נפרד, עם כרטיס תנוחה מצולם, הוראה קצרה בעברית ומדריך נשימה מונפש. יש בה מוזיקת רקע רגועה שנוצרת בדפדפן, ניווט בהחלקה, בחיצים ובכפתורים, ומסך פתיחה ומסך סיום להרפיה. Kids yoga alphabet slideshow.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Varela+Round&display=swap">
+<style>
+:root{color-scheme:light;--bg:#FBF5E8;--ink:#20302F;--mut:#55625f;--teal:#16818A;--coral:#E7725F;--sun:#F6D98B;--soft:#DDF0EC;--card:#fff}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Varela Round",system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+/* calm moving background */
+.sky{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none}
+.blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.55;animation:float 28s ease-in-out infinite alternate}
+.b1{width:46vmax;height:46vmax;background:#FCE6A9;top:-18vmax;inset-inline-start:-12vmax}
+.b2{width:34vmax;height:34vmax;background:#D7EFEA;bottom:-14vmax;inset-inline-end:-8vmax;animation-duration:34s}
+.b3{width:18vmax;height:18vmax;background:#F9D5CB;top:40%;inset-inline-end:18%;animation-duration:40s;opacity:.4}
+.leaf{position:absolute;width:10px;height:10px;border-radius:50%;background:#fff;opacity:.7;animation:rise linear infinite}
+@keyframes float{to{transform:translate(4vmax,3vmax) scale(1.08)}}
+@keyframes rise{from{transform:translateY(105vh)}to{transform:translateY(-10vh)}}
+/* screens */
+main{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.stage{flex:1;position:relative}
+.screen{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:clamp(16px,3vw,44px);padding:clamp(12px,2.5vw,32px);opacity:0;transform:translateY(14px) scale(.985);transition:opacity .9s ease,transform .9s ease;pointer-events:none}
+.screen.on{opacity:1;transform:none;pointer-events:auto}
+.slide{flex-direction:row}
+.cardwrap{flex:1 1 60%;max-width:980px;display:flex;justify-content:center;align-items:center;height:100%}
+.cardwrap img{max-width:100%;max-height:100%;border-radius:26px;box-shadow:0 18px 50px -18px rgba(40,60,60,.35);background:#fff;animation:breathe 9s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.018)}}
+.side{flex:0 1 360px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.big{font:700 clamp(64px,10vw,120px)/1 Fredoka,sans-serif;color:var(--teal)}
+.pose{font:600 clamp(22px,2.6vw,30px)/1.1 Fredoka,sans-serif;direction:ltr}
+.how{margin:0;font-size:clamp(18px,2vw,22px);line-height:1.45;max-width:26ch}
+/* breathing guide */
+.breath{display:flex;flex-direction:column;align-items:center;gap:8px;border:0;background:none;padding:4px;min-width:44px}
+.ring{width:clamp(110px,14vw,150px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#fff 0 30%,var(--soft) 31% 100%);border:3px solid #bfe3dc;transform:scale(.72);transition:transform 4s ease-in-out,background-color 1s}
+.ring span{font-size:17px;color:var(--teal);font-weight:700;max-width:90%}
+.ring.in{transform:scale(1)}
+.dots{display:flex;gap:8px}
+.dots i{width:14px;height:14px;border-radius:50%;background:#d9e6e3;transition:background .6s}
+.dots i.done{background:var(--teal)}
+/* intro / end */
+.intro{flex-direction:column;text-align:center}
+.intro h1{margin:0;font:700 clamp(40px,7vw,78px)/1.05 Fredoka,"Varela Round",sans-serif;color:var(--teal)}
+.intro p{margin:0;font-size:clamp(18px,2.2vw,24px);max-width:34ch}
+.intro .logo{width:clamp(110px,16vw,170px);height:auto}
+.abc{direction:ltr;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:760px}
+.abc button{font:600 20px Fredoka,sans-serif;width:48px;height:48px;border-radius:14px;border:0;background:#fff;color:var(--teal);box-shadow:0 2px 0 #e7decb}
+.go{font:600 24px "Varela Round",sans-serif;background:var(--teal);color:#fff;border:0;border-radius:999px;padding:14px 40px;min-height:56px;box-shadow:0 10px 24px -10px rgba(22,129,138,.7)}
+/* bottom bar */
+nav.bar{position:relative;z-index:2;display:flex;align-items:center;gap:10px;padding:10px 14px 24px;justify-content:space-between}
+.nb{width:64px;height:64px;border-radius:50%;border:0;background:#fff;box-shadow:0 4px 0 #e7decb;display:grid;place-items:center}
+.nb svg{width:30px;height:30px}
+.prog{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px}
+.track{width:min(520px,100%);height:8px;border-radius:8px;background:#ece3cf;overflow:hidden}
+.track b{display:block;height:100%;background:var(--coral);border-radius:8px;transition:width .8s ease}
+.tools{display:flex;gap:8px}
+.chip{height:44px;padding:0 14px;border-radius:999px;border:0;background:#fff;box-shadow:0 3px 0 #e7decb;display:flex;align-items:center;gap:6px;font-size:16px}
+.chip svg{width:20px;height:20px}
+/* music sheet */
+.sheet{position:fixed;inset:auto 0 0 0;z-index:5;background:#fff;border-radius:26px 26px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.15);padding:18px 18px calc(20px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .45s ease;max-width:640px;margin:0 auto}
+.sheet.on{transform:none}
+.sheet h2{margin:0 0 10px;font-size:22px}
+.tracks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tracks button{border:2px solid #e6eceb;background:#fbfdfc;border-radius:16px;padding:12px;text-align:start;min-height:64px}
+.tracks button[aria-pressed=true]{border-color:var(--teal);background:var(--soft)}
+.tracks b{display:block;font-size:18px}
+.tracks small{color:var(--mut);font-size:14px}
+.vol{display:flex;align-items:center;gap:10px;margin-top:14px}
+.vol input{flex:1;accent-color:var(--teal);height:44px}
+.close{margin-top:12px;width:100%;min-height:48px;border-radius:14px;border:0;background:var(--teal);color:#fff;font-size:18px}
+.copy{position:fixed;z-index:3;bottom:calc(3px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);white-space:nowrap;font-size:11px;color:var(--mut);display:flex;align-items:center;gap:4px;opacity:.8}
+.copy img{width:18px;height:17px}
+@media (orientation:portrait),(max-width:760px){
+ .slide{flex-direction:column;justify-content:flex-start;padding-top:10px}
+ .cardwrap{flex:0 1 auto;height:auto;max-height:52%;width:100%}
+ .cardwrap img{max-height:46vh}
+ .side{flex:1;justify-content:center;gap:10px}
+ .side .big{display:none}
+ .nb{width:56px;height:56px}
+ .chip span{display:none}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div id="leaves"></div></div>
+<main>
+<div class="stage" id="stage">
+ <section class="screen intro on" id="intro" aria-label="פתיחה">
+  <img class="logo" src="assets/gold-logo.png" alt="גולד – נגישות, תקשורת, חינוך, תוכן">
+  <h1>יוגה אותיות</h1>
+  <p>עושים את האות עם הגוף, ונושמים יחד לאט. מוכנים?</p>
+  <button class="go" id="start" type="button">מתחילים</button>
+  <div class="abc" id="abc" aria-label="קפיצה לאות"></div>
+ </section>
+</div>
+<nav class="bar" aria-label="ניווט">
+ <button class="nb" id="prev" type="button" aria-label="הקודם"><svg viewBox="0 0 24 24" fill="none" stroke="#16818A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+ <div class="prog"><div class="track"><b id="bar" style="width:0"></b></div>
+  <div class="tools">
+   <button class="chip" id="home" type="button" aria-label="לכל האותיות"><svg viewBox="0 0 24 24" fill="none" stroke="#16818A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H4z"/></svg><span>כל האותיות</span></button>
+   <button class="chip" id="music" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="#16818A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span id="mname">מוזיקה: כבויה</span></button>
+  </div></div>
+ <button class="nb" id="next" type="button" aria-label="הבא"><svg viewBox="0 0 24 24" fill="none" stroke="#16818A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+</nav>
+</main>
+<div class="sheet" id="sheet" role="dialog" aria-label="מוזיקת רקע">
+ <h2>מוזיקת רקע</h2>
+ <div class="tracks" id="tracks"></div>
+ <div class="vol"><span>עוצמה</span><input id="vol" type="range" min="0" max="1" step="0.05" value="0.5" aria-label="עוצמה"></div>
+ <button class="close" id="closeSheet" type="button">סיום</button>
+</div>
+<div class="copy"><img src="assets/gold-mark.png" alt="">© כל הזכויות שמורות לרועי גולדפדר - גולד</div>
+<script>
+{
+const P = [
+ ['A','Airplane Pose','עומדים על רגל אחת, ידיים פתוחות כמו כנפיים, וטסים לאט'],
+ ['B','Butterfly Pose','יושבים, כפות הרגליים נוגעות, ומנפנפים בברכיים כמו פרפר'],
+ ['C','Cat Pose','על הידיים והברכיים, מעגלים את הגב למעלה כמו חתול'],
+ ['D','Dolphin Pose','אמות על הרצפה, ומרימים את הישבן למעלה כמו דולפין קופץ'],
+ ['E','Eagle Pose','מלפפים יד סביב יד ורגל סביב רגל, ועומדים יציב כמו נשר'],
+ ['F','Frog Pose','כורעים נמוך, ידיים על הרצפה בין הרגליים, כמו צפרדע'],
+ ['G','Gorilla Pose','רגליים פתוחות, מתכופפים קדימה, ידיים נוגעות ברצפה'],
+ ['H','Happy Baby Pose','שוכבים על הגב, תופסים את כפות הרגליים ומתנדנדים בעדינות'],
+ ['I','Iguana Pose','שוכבים על הבטן, נשענים על האמות ומרימים את הראש'],
+ ['J','Jellyfish Pose','מתכופפים קדימה, ידיים רכות ומתנדנדות כמו מדוזה'],
+ ['K','Kangaroo Pose','ברכיים כפופות, ידיים קדימה, מוכנים לקפוץ כמו קנגורו'],
+ ['L','Lion Pose','יושבים על הברכיים, פותחים פה גדול ומוציאים לשון: שאגה שקטה'],
+ ['M','Mouse Pose','יושבים על העקבים, מצח לרצפה, קטנים ושקטים כמו עכבר'],
+ ['N','Nest Pose','יושבים ומחבקים את הברכיים, חיבוק חזק ונעים'],
+ ['O','Owl Pose','יושבים בשיכול רגליים, ועושים משקפת עם הידיים כמו ינשוף'],
+ ['P','Puppy Pose','על הברכיים, הידיים מחליקות קדימה והחזה יורד לרצפה'],
+ ['Q','Queen Pose','יושבים זקוף כמו מלכה, ידיים על הברכיים, עיניים עצומות'],
+ ['R','Rainbow Pose','יד אחת עולה בקשת, ונוטים לצד כמו קשת בענן'],
+ ['S','Shark Pose','שוכבים על הבטן, ידיים שלובות מאחור, ומרימים את החזה'],
+ ['T','Tree Pose','עומדים על רגל אחת, ידיים למעלה, יציבים כמו עץ'],
+ ['U','Umbrella Pose','יושבים, והידיים עושות קשת מעל הראש כמו מטרייה'],
+ ['V','Volcano Pose','כפות ידיים צמודות, מרימים למעלה... ופותחים לצדדים בהתפרצות שקטה'],
+ ['W','Warrior Pose','רגליים פתוחות, ברך קדמית כפופה, ידיים חזקות לצדדים'],
+ ['X','Star Pose','ידיים ורגליים פתוחות כמו כוכב גדול'],
+ ['Y','Yacht Pose','יושבים, מרימים את הרגליים והידיים, ומאזנים כמו סירה'],
+ ['Z','Zebra Pose','ברכיים כפופות כמו על כיסא דמיוני, ידיים ישרות קדימה'],
+];
+const $ = s => document.querySelector(s);
+const stage = $('#stage');
+// leaves
+$('#leaves').innerHTML = Array.from({length:12},(_,i)=>`<span class="leaf" style="inset-inline-start:${(i*83)%100}%;animation-duration:${26+(i*7)%22}s;animation-delay:-${(i*5)%30}s;opacity:${.3+(i%4)*.12};transform:scale(${.6+(i%3)*.3})"></span>`).join('');
+// build slides
+stage.insertAdjacentHTML('beforeend', P.map(([L,name,how],i)=>`
+<section class="screen slide" id="s${i+1}" aria-label="האות ${L}">
+ <div class="cardwrap"><img src="cards/${L}.webp" alt="${name}: האות ${L}" ${i>2?'loading="lazy"':''}></div>
+ <div class="side">
+  <div class="big">${L}</div>
+  <div class="pose">${name}</div>
+  <p class="how">${how}</p>
+  <button class="breath" type="button" aria-label="נושמים יחד שלוש נשימות"><div class="ring"><span>נושמים יחד</span></div><div class="dots"><i></i><i></i><i></i></div></button>
+ </div>
+</section>`).join('') + `
+<section class="screen intro" id="s${P.length+1}" aria-label="סיום">
+ <h1>מנוחה</h1>
+ <p>שוכבים על הגב, ידיים רפויות, עוצמים עיניים. נושמים לאט... הגוף רגוע. כל הכבוד!</p>
+ <button class="breath" type="button" aria-label="נושמים יחד שלוש נשימות"><div class="ring"><span>נושמים יחד</span></div><div class="dots"><i></i><i></i><i></i></div></button>
+ <button class="go" id="again" type="button">מההתחלה</button>
+</section>`);
+$('#abc').innerHTML = P.map((p,i)=>`<button type="button" data-go="${i+1}" aria-label="האות ${p[0]}">${p[0]}</button>`).join('');
+const N = P.length + 1;
+let cur = 0;
+function show(n){
+  n = Math.max(0, Math.min(N, n));
+  stopBreath();
+  document.querySelectorAll('.screen').forEach((s,i)=>s.classList.toggle('on', i===n));
+  cur = n;
+  $('#bar').style.width = (n / N * 100) + '%';
+  $('#prev').disabled = n===0; $('#prev').style.opacity = n===0?.35:1;
+  $('#next').disabled = n===N; $('#next').style.opacity = n===N?.35:1;
+  if (location.hash !== '#'+(n?('s'+n):'start')) history.replaceState(null,'', n ? '#s'+n : '#start');
+}
+$('#prev').onclick = () => show(cur-1);
+$('#next').onclick = () => show(cur+1);
+$('#home').onclick = () => show(0);
+$('#start').onclick = () => { if (!music.on && music.pending !== false) openSheet(); show(1); };
+$('#again').onclick = () => show(1);
+$('#abc').onclick = e => { const b = e.target.closest('[data-go]'); if (b) show(+b.dataset.go); };
+document.addEventListener('keydown', e => {
+  if ($('#sheet').classList.contains('on')) { if (e.key==='Escape') closeSheet(); return; }
+  if (e.key==='ArrowLeft') show(cur+1); else if (e.key==='ArrowRight') show(cur-1);
+});
+let sx=null, sy=null;
+stage.addEventListener('pointerdown', e => { sx=e.clientX; sy=e.clientY; });
+stage.addEventListener('pointerup', e => { if (sx===null) return; const dx=e.clientX-sx, dy=e.clientY-sy; sx=null;
+  if (Math.abs(dx)>60 && Math.abs(dx)>Math.abs(dy)*1.5) show(cur + (dx<0?1:-1)); });
+// breathing guide: 3 breaths, 4s in / 5s out
+let bTimer=null, bBtn=null;
+function stopBreath(){ clearTimeout(bTimer); bTimer=null; if (bBtn){ const r=bBtn.querySelector('.ring'); r.classList.remove('in'); r.querySelector('span').textContent='נושמים יחד'; } bBtn=null; }
+stage.addEventListener('click', e => {
+  const b = e.target.closest('.breath'); if (!b) return;
+  if (bBtn===b) { stopBreath(); return; }
+  stopBreath(); bBtn=b;
+  const ring=b.querySelector('.ring'), txt=ring.querySelector('span'), dots=[...b.querySelectorAll('.dots i')];
+  dots.forEach(d=>d.classList.remove('done'));
+  let k=0;
+  const inhale=()=>{ ring.classList.add('in'); txt.textContent='שואפים...'; bTimer=setTimeout(exhale,4000); };
+  const exhale=()=>{ ring.classList.remove('in'); txt.textContent='נושפים...'; bTimer=setTimeout(()=>{ dots[k++].classList.add('done'); if (k<3) inhale(); else { txt.textContent='כל הכבוד'; bTimer=setTimeout(()=>{ txt.textContent='נושמים יחד'; bBtn=null; },3000); } },5000); };
+  inhale();
+});
+// ---------- generative calm music (Web Audio, no files) ----------
+const music = { ctx:null, master:null, rev:null, on:null, timer:null, nodes:[], pending:true };
+const TR = [
+ ['off','שקט','בלי מוזיקה'],
+ ['bowl','קערה מזמרת','צליל עמוק ונעים כל כמה שניות'],
+ ['chimes','פעמוני רוח','צלילים קטנים ואקראיים'],
+ ['piano','פסנתר רך','מנגינה איטית וחוזרת'],
+ ['waves','גלי ים','רחש גלים עם צליל רקע'],
+];
+$('#tracks').innerHTML = TR.map(t=>`<button type="button" data-t="${t[0]}" aria-pressed="${t[0]==='off'}"><b>${t[1]}</b><small>${t[2]}</small></button>`).join('');
+function ensureCtx(){
+  if (music.ctx) return;
+  const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
+  const ctx = music.ctx = new C();
+  music.master = ctx.createGain(); music.master.gain.value = 0;
+  const comp = ctx.createDynamicsCompressor(); music.master.connect(comp); comp.connect(ctx.destination);
+  // simple reverb from decaying noise
+  const len = ctx.sampleRate*3.5, ir = ctx.createBuffer(2,len,ctx.sampleRate);
+  for (let c=0;c<2;c++){ const d=ir.getChannelData(c); for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6); }
+  music.rev = ctx.createConvolver(); music.rev.buffer = ir;
+  const wet = ctx.createGain(); wet.gain.value = .55; music.rev.connect(wet); wet.connect(music.master);
+}
+function tone(f, t, dur, vol, type='sine', toRev=true){
+  const ctx=music.ctx, o=ctx.createOscillator(), g=ctx.createGain();
+  o.type=type; o.frequency.value=f;
+  g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol,t+Math.min(.08,dur/4)); g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  o.connect(g); g.connect(music.master); if (toRev) g.connect(music.rev);
+  o.start(t); o.stop(t+dur+.1);
+}
+function pad(freqs, vol){ // long soft drone
+  const ctx=music.ctx;
+  freqs.forEach((f,i)=>{ const o=ctx.createOscillator(), g=ctx.createGain(), l=ctx.createOscillator(), lg=ctx.createGain();
+    o.type='sine'; o.frequency.value=f; o.detune.value=(i%2?4:-4);
+    g.gain.value=0; g.gain.linearRampToValueAtTime(vol, ctx.currentTime+4);
+    l.frequency.value=.05+i*.02; lg.gain.value=vol*.5; l.connect(lg); lg.connect(g.gain);
+    o.connect(g); g.connect(music.master); g.connect(music.rev); o.start(); l.start(); music.nodes.push(o,l); });
+}
+const PENTA=[261.63,293.66,329.63,392,440,523.25,587.33,659.25,783.99,880];
+function startTrack(id){
+  stopTrack();
+  music.on = id==='off' ? null : id;
+  document.querySelectorAll('#tracks button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.t===id));
+  $('#mname').textContent = 'מוזיקה: ' + TR.find(t=>t[0]===id)[1];
+  if (!music.on) return;
+  ensureCtx(); if (!music.ctx) return;
+  const ctx = music.ctx; ctx.resume && ctx.resume();
+  music.master.gain.cancelScheduledValues(ctx.currentTime);
+  music.master.gain.setValueAtTime(0, ctx.currentTime);
+  music.master.gain.linearRampToValueAtTime(+$('#vol').value*.6, ctx.currentTime+3);
+  let next = ctx.currentTime + .3, step = 0;
+  const chords=[[261.63,329.63,392,493.88],[220,261.63,329.63,392],[174.61,220,261.63,329.63],[196,246.94,293.66,392]];
+  if (id==='waves'){ // brown noise with slow swell
+    const len=ctx.sampleRate*4, buf=ctx.createBuffer(1,len,ctx.sampleRate), d=buf.getChannelData(0); let last=0;
+    for(let i=0;i<len;i++){ last=(last+.02*(Math.random()*2-1))/1.02; d[i]=last*3.2; }
+    const src=ctx.createBufferSource(); src.buffer=buf; src.loop=true;
+    const lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=600;
+    const g=ctx.createGain(); g.gain.value=.25; const l=ctx.createOscillator(), lg=ctx.createGain(); l.frequency.value=.09; lg.gain.value=.2; l.connect(lg); lg.connect(g.gain);
+    const l2=ctx.createOscillator(), l2g=ctx.createGain(); l2.frequency.value=.09; l2g.gain.value=350; l2.connect(l2g); l2g.connect(lp.frequency);
+    src.connect(lp); lp.connect(g); g.connect(music.master); src.start(); l.start(); l2.start(); music.nodes.push(src,l,l2);
+    pad([130.81,196], .035);
+  }
+  if (id==='piano') pad([130.81,196], .025);
+  if (id==='bowl') pad([98], .02);
+  music.timer = setInterval(()=>{
+    while (next < ctx.currentTime + 1){
+      if (id==='bowl'){ const f=[196,174.61,220][step%3]; [1,2.76,5.4].forEach((m,i)=>tone(f*m+(i?1.5:0), next, 9-i*2, .09/(i+1))); next += 9; }
+      else if (id==='chimes'){ tone(PENTA[3+Math.floor(Math.random()*7)]*2, next, 4, .05, 'sine'); next += 1.2 + Math.random()*2.8; }
+      else if (id==='piano'){ const ch=chords[Math.floor(step/8)%4], n=ch[[0,1,2,3,2,1,2,1][step%8]];
+        tone(n*2, next, 3.2, .07, 'triangle'); if (step%8===0) tone(ch[0]/2, next, 6, .06);
+        next += .95; }
+      else if (id==='waves'){ tone(PENTA[Math.floor(Math.random()*5)], next, 6, .025); next += 7 + Math.random()*5; }
+      step++;
+    }
+  }, 250);
+}
+function stopTrack(){
+  clearInterval(music.timer); music.timer=null;
+  if (!music.ctx) return;
+  const ctx=music.ctx, old=music.nodes; music.nodes=[];
+  music.master.gain.cancelScheduledValues(ctx.currentTime);
+  music.master.gain.setValueAtTime(music.master.gain.value, ctx.currentTime);
+  music.master.gain.linearRampToValueAtTime(0, ctx.currentTime+.6);
+  setTimeout(()=>old.forEach(n=>{ try{n.stop()}catch(_){}}), 700);
+}
+$('#tracks').onclick = e => { const b=e.target.closest('[data-t]'); if (!b) return; music.pending=false; const id=b.dataset.t; stopTrack(); setTimeout(()=>startTrack(id), music.ctx?650:0); };
+$('#vol').oninput = e => { if (music.ctx && music.on) music.master.gain.setTargetAtTime(+e.target.value*.6, music.ctx.currentTime, .2); };
+function openSheet(){ $('#sheet').classList.add('on'); $('#tracks button[aria-pressed=true]').focus(); }
+function closeSheet(){ $('#sheet').classList.remove('on'); music.pending=false; }
+$('#music').onclick = openSheet; $('#closeSheet').onclick = closeSheet;
+// start view from hash
+const h = location.hash.match(/^#s(\d+)$/); show(h ? +h[1] : 0);
+}
+</script>
+</body>
+</html>
