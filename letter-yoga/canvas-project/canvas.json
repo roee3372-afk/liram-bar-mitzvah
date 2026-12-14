@@ -1,0 +1,74 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-14T15:58:47Z"
+ },
+ "title": "יוגה אותיות – כרטיסיות",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 2016,
+   "h": 760,
+   "title": "השוואה – אות Y"
+  },
+  "Style1-picto.dc.html": {
+   "x": 0,
+   "y": 880,
+   "w": 1044,
+   "h": 1290,
+   "title": "Style1-picto"
+  },
+  "Style2-flat.dc.html": {
+   "x": 1124,
+   "y": 880,
+   "w": 1044,
+   "h": 1290,
+   "title": "Style2-flat"
+  },
+  "Style3-line.dc.html": {
+   "x": 2248,
+   "y": 880,
+   "w": 1044,
+   "h": 1290,
+   "title": "Style3-line"
+  },
+  "Style4-soft.dc.html": {
+   "x": 0,
+   "y": 2290,
+   "w": 1044,
+   "h": 1290,
+   "title": "Style4-soft"
+  },
+  "Style5-real.dc.html": {
+   "x": 1124,
+   "y": 2290,
+   "w": 1044,
+   "h": 1290,
+   "title": "Style5-real"
+  },
+  "Style6-photo.dc.html": {
+   "x": 2248,
+   "y": 2290,
+   "w": 1044,
+   "h": 1290,
+   "title": "Style6-photo"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Style1-picto.dc.html",
+  "Style2-flat.dc.html",
+  "Style3-line.dc.html",
+  "Style4-soft.dc.html",
+  "Style5-real.dc.html",
+  "Style6-photo.dc.html"
+ ],
+ "notes": {},
+ "designSystems": []
+}
