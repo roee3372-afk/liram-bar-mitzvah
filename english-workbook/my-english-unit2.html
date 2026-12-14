@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My English · Unit 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;600;700&family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#111;--mute:#6b6b6b;--line:#cfcfcf;--soft:#f1f1f1}
+html,body{background:#ddd;color:var(--ink)}
+body{font-family:"Arimo","Heebo",sans-serif;font-size:11.5pt;line-height:1.45}
+@media print{html,body{background:#fff}.page{margin:0;box-shadow:none}}
+.en{font-family:"Lexend",sans-serif;direction:ltr;unicode-bidi:isolate}
+.sp{letter-spacing:.12em}
+.page{width:210mm;height:297mm;padding:13mm 14mm 18mm;margin:8mm auto;background:#fff;position:relative;overflow:hidden;
+  break-after:page;page-break-after:always;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.page:last-child{break-after:auto}
+.ic{flex:none;vertical-align:middle}
+.hdr{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2.5px solid var(--ink);padding-bottom:2.5mm;margin-bottom:5mm}
+.hdr h1{font-size:19pt;font-weight:700;line-height:1.1}
+.hdr .sub{color:var(--mute);font-size:9.5pt}
+.prog{display:flex;align-items:center;gap:2.5mm;color:var(--mute);font-size:8.5pt}
+.dots{display:flex;gap:1.2mm;direction:ltr}
+.dots i{width:3.6mm;height:3.6mm;border-radius:50%;border:1.6px solid var(--ink);display:block}
+.dots i.on{background:var(--ink)}
+.warm{background:var(--soft);border-radius:4mm;padding:3mm 5mm;display:flex;align-items:center;gap:3mm;margin-bottom:4mm;font-size:10.5pt}
+.warm .tiles{margin-inline-start:2mm}
+.tiles{display:inline-flex;gap:1mm;direction:ltr;vertical-align:middle}
+.tl{display:inline-flex;flex-direction:column;align-items:center}
+.tl b{font-family:"Lexend";font-weight:500;border:1.6px solid var(--ink);border-radius:2mm;min-width:7mm;height:8mm;padding:0 1mm;
+  display:flex;align-items:center;justify-content:center;font-size:13pt;line-height:1}
+.tl i{font-style:normal;font-size:8pt;color:var(--mute);margin-top:.5mm;height:3.5mm}
+.tl.big b{min-width:10.5mm;height:12mm;font-size:20pt;border-width:2px}
+.tl.blk b{background:var(--ink);color:#fff}
+.warm .tiles + .tiles{margin-inline-start:4mm}
+.lcard{border:2px solid var(--ink);border-radius:5mm;padding:4mm 7mm;display:grid;grid-template-columns:1fr 32mm 40mm;align-items:center;margin-bottom:4mm}
+.lcard .big{font-weight:700;font-size:58pt;line-height:1;direction:ltr;text-align:right;display:flex;align-items:baseline;gap:4mm;justify-content:flex-end;flex-direction:row-reverse}
+.lcard .big small{font-size:34pt;color:var(--mute);font-weight:600}
+.lcard .mid{border-inline-start:1.5px solid var(--line);border-inline-end:1.5px solid var(--line);text-align:center;padding:2mm 0}
+.lcard small{display:block;color:var(--mute);font-size:9pt}
+.lcard .mid span{font-size:16pt;color:#555}
+.lcard .snd{text-align:center}
+.lcard .snd b{font-size:36pt;line-height:1.1}
+.exs{background:var(--soft);border-radius:4mm;padding:3mm 6mm;display:flex;align-items:center;gap:5mm;margin-bottom:2mm}
+.exs .mean{color:var(--mute);font-size:11pt;margin-inline-end:auto}
+.exs .word{font-weight:700;font-size:28pt}
+.arr{font-size:16pt;color:var(--mute)}
+.tip{color:var(--mute);font-size:9.5pt;margin:0 0 3.5mm;display:flex;gap:1.5mm;align-items:center}
+.task{display:flex;align-items:center;gap:2.5mm;margin:3mm 0 2mm;font-size:11.5pt}
+.task .num{width:7.5mm;height:7.5mm;border-radius:50%;background:var(--ink);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:10pt;flex:none}
+.task .tt{font-weight:700}
+.task .note{color:var(--mute);font-size:9.5pt}
+.circ{display:flex;justify-content:space-between;padding:0 2mm;font-size:24pt;margin-bottom:1mm}
+.circ span{width:12mm;height:12mm;display:flex;align-items:center;justify-content:center}
+.circ .cir{border:2px solid var(--ink);border-radius:50%}
+.rws{display:flex;justify-content:space-between;align-items:flex-start;padding:0 2mm;margin-bottom:1mm}
+.rw{display:flex;flex-direction:column;align-items:center;gap:1mm}
+.ex{background:var(--ink);color:#fff;border-radius:1.5mm;padding:.3mm 2mm;font-size:8pt;direction:rtl}
+.hw{position:relative;height:15mm;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:2mm 0}
+.hw::before{content:"";position:absolute;left:0;right:0;top:4mm;border-top:1px dashed var(--line)}
+.hw::after{content:"";position:absolute;left:0;right:0;top:10mm;border-top:2px solid var(--ink)}
+.hw .g span{position:absolute;bottom:4.2mm;font-family:"Lexend";font-size:24pt;color:#bdbdbd;line-height:1}
+.wr{font-size:11pt;margin-top:3mm}
+.wr b{font-size:14pt}
+.cando{position:absolute;left:14mm;right:14mm;bottom:20mm;border:2px dashed var(--ink);border-radius:4mm;padding:2.5mm 5mm;display:flex;gap:7mm;align-items:center;font-size:10.5pt}
+.cando > span{display:inline-flex;align-items:center;gap:2mm}
+.cb{display:inline-block;width:5mm;height:5mm;border:1.6px solid var(--ink);border-radius:1.2mm}
+.foot{position:absolute;bottom:7mm;left:14mm;right:14mm;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;font-size:8pt;color:var(--mute)}
+.foot .cr{text-align:right}
+.foot .pn{text-align:center}
+.foot .fl{text-align:left}
+.flogo{height:8mm;width:auto;vertical-align:middle}
+.howto{background:var(--soft);border-radius:4mm;padding:4mm 6mm;margin-bottom:4mm;font-size:11pt;line-height:1.7}
+.brow{border:1.5px solid var(--line);border-radius:4mm;padding:2.5mm 6mm;display:flex;align-items:center;gap:5mm;margin-bottom:2.5mm;position:relative}
+.brow.first{border:2px solid var(--ink)}
+.exb{position:absolute;top:-2.6mm;left:6mm;background:var(--ink);color:#fff;font-size:8pt;border-radius:1.5mm;padding:0 2mm}
+.bi{display:flex;flex-direction:column;align-items:center;width:20mm;color:var(--ink)}
+.bi small{font-size:8pt;color:var(--mute)}
+.bl{flex:1;border-bottom:2px solid var(--ink);height:11mm;position:relative}
+.ghostw{position:absolute;right:3mm;bottom:.5mm;font-size:22pt;color:#aaa;font-weight:500}
+.readrow{display:flex;justify-content:space-around;margin:3mm 0}
+.sent{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm}
+.sent div{border:2px solid var(--ink);border-radius:4mm;text-align:center;padding:3mm}
+.sent b{display:block;font-family:"Lexend";font-size:19pt;font-weight:700}
+.sent small{color:var(--mute);font-size:9pt}
+.cover h1{font-family:"Lexend";font-weight:700;font-size:62pt;line-height:.92;letter-spacing:-.02em}
+.cover .tag{font-family:"Lexend";font-size:19pt;color:var(--mute);margin-top:2mm}
+.ltrs{display:grid;grid-template-columns:repeat(4,15mm);gap:2.5mm;direction:ltr}
+.ltrs span{width:15mm;height:15mm;border:2px solid var(--ink);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:"Lexend";font-weight:700;font-size:19pt}
+.path{border:2px solid var(--ink);border-radius:5mm;padding:3mm 6mm}
+.path .pr{display:grid;grid-template-columns:31mm 1fr 16mm 8mm 22mm;align-items:center;border-bottom:1px solid var(--line);padding:1.6mm 0;font-size:10.5pt}
+.path .pr:last-child{border-bottom:0}
+.path .pr .l{font-weight:700;color:#444;font-size:9.5pt}
+.path .pr .pg{color:var(--mute);font-size:9pt}
+.path .pr .dt{border-bottom:1px solid var(--line);color:#aaa;font-size:8pt;text-align:left}
+.endbox{background:var(--soft);border-radius:4mm;padding:4mm 6mm;font-size:10.5pt;line-height:1.7}
+.card{border:2px solid var(--ink);border-radius:5mm;overflow:hidden}
+.card .r{display:grid;grid-template-columns:30mm 22mm 1fr 18mm;align-items:center;padding:2.2mm 6mm;border-bottom:1px solid var(--line)}
+.card .r:last-child{border-bottom:0}
+.card .r.h{background:var(--soft);font-size:9pt;color:var(--mute);padding:1.8mm 6mm}
+.card .L{font-family:"Lexend";font-weight:700;font-size:28pt;line-height:1;direction:ltr;text-align:right}
+.card .L small{font-size:16pt;color:#777;margin-left:2mm}
+.card .S{font-size:24pt;font-weight:700;text-align:center}
+.card .W{display:flex;align-items:center;gap:3mm;justify-content:flex-start}
+.card .W b{font-family:"Lexend";font-size:18pt}
+.card .W b u{text-decoration-thickness:2px;text-underline-offset:3px}
+.card .W small{display:block;color:var(--mute);font-size:8.5pt}
+.card .N{color:var(--mute);font-size:10pt;text-align:left}
+.old{display:flex;gap:2mm;direction:ltr;justify-content:flex-end}
+.old span{border:1.5px solid var(--line);border-radius:2mm;padding:.5mm 2.5mm;font-family:"Lexend";font-size:12pt}
+.old span i{font-style:normal;font-family:"Arimo";font-size:8pt;color:var(--mute);margin-left:1mm}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:0 60mm;padding:0 10mm;direction:ltr}
+.match div{display:flex;align-items:center;gap:4mm;font-size:24pt;font-weight:700;height:12mm}
+.match .lt{font-family:"Lexend"}
+.match .rt{justify-content:flex-end}
+.match .d{width:3mm;height:3mm;border-radius:50%;background:var(--ink)}
+.chk{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5mm;direction:ltr}
+.chk div{border:1.5px solid var(--line);border-radius:3mm;padding:2mm 3mm;display:flex;justify-content:space-between;align-items:center;font-family:"Lexend";font-size:16pt}
+.story{border-inline-start:4px solid var(--ink);padding:1mm 5mm;font-family:"Lexend";font-size:20pt;direction:ltr;text-align:left;line-height:1.5}
+.pills{display:flex;gap:3mm}
+.pills span{border:1.6px solid var(--ink);border-radius:99px;padding:1mm 4mm;font-size:10pt}
+.cert{border:3px double var(--ink);border-radius:5mm;padding:5mm 7mm;display:flex;gap:6mm;align-items:center}
+.cert .k{font-family:"Lexend";letter-spacing:.2em;font-size:8.5pt;color:var(--mute)}
+.cert h2{font-size:17pt}
+.cert .ln{display:grid;grid-template-columns:1fr 1fr;gap:2mm 8mm;margin-top:2mm;font-size:9pt;color:var(--mute)}
+.cert .ln span{border-bottom:1.3px solid var(--ink);padding-bottom:1mm}
+.mw{border:2px solid var(--ink);border-radius:5mm;overflow:hidden}
+.mw div{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid var(--line);height:14mm;align-items:center;padding:0 6mm}
+.mw div:last-child{border-bottom:0}
+.mw .h{background:var(--soft);color:var(--mute);font-size:9.5pt;height:9mm}
+.keyg{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+.keyg div{border:1.5px solid var(--line);border-radius:3.5mm;padding:2.5mm 4mm;font-size:9.6pt;line-height:1.55}
+.keyg b{display:block;font-size:10pt}
+.boxes{display:flex;gap:2mm;direction:ltr}
+.boxes span{width:16mm;height:18mm;border:1.6px solid var(--ink);border-radius:2.5mm;display:flex;align-items:center;justify-content:center;font-family:"Lexend";font-size:24pt;color:#aaa}
+.boxes span.dsh{border-style:dashed}
+.boxes span.k{color:var(--ink)}
+.bw{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+.bw > div{border:1.5px solid var(--line);border-radius:4mm;padding:4mm 5mm;display:flex;align-items:center;justify-content:space-between;position:relative}
+.bw > div.first{border:2px solid var(--ink)}
+.miss{display:flex;justify-content:space-around;align-items:flex-end;margin-top:3mm}
+.miss > div{display:flex;flex-direction:column;align-items:center;gap:1.5mm}
+.miss small{color:var(--mute);font-size:8.5pt}
+.logo-cover{position:absolute;left:14mm;bottom:20mm;height:22mm;width:auto}
+.logo-slot{position:absolute;left:14mm;bottom:20mm;width:34mm;height:22mm;border:1.5px dashed #bbb;border-radius:3mm;display:flex;align-items:center;justify-content:center;color:#aaa;font-size:8pt}
+.legend{display:grid;grid-template-columns:repeat(5,1fr);gap:3mm}
+.legend div{border:1.5px solid var(--line);border-radius:4mm;text-align:center;padding:4mm 0 3mm;font-size:10pt}
+.legend svg{display:block;margin:0 auto 1.5mm}
+.steps p{display:flex;gap:4mm;align-items:center;margin-bottom:4mm;font-size:12pt}
+.steps p b.n{width:9mm;height:9mm;border-radius:50%;background:var(--ink);color:#fff;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.stuck{position:absolute;left:14mm;right:14mm;bottom:20mm;border:2px dashed var(--ink);border-radius:5mm;padding:4mm 6mm;display:flex;gap:4mm;align-items:center;font-size:11pt}
+</style></head><body>
+
+<section class="page cover">
+  <div style="display:flex;justify-content:space-between;color:var(--mute);font-size:10pt;margin-bottom:6mm"><span>חוברת 2</span><span class="en sp">UNIT 2</span></div>
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4mm">
+    <div class="ltrs"><span>c</span><span>k</span><span>e</span><span>h</span><span>r</span><span>m</span><span>d</span></div>
+    <div dir="ltr" style="text-align:left"><h1>My<br>English</h1><div class="tag">Keep going.</div></div>
+  </div>
+  <div style="display:flex;gap:3mm;align-items:flex-end;margin-bottom:5mm"><span>שם:</span><span style="flex:1;border-bottom:2px solid var(--ink);height:7mm"></span></div>
+  <div class="path">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:1mm"><b style="font-size:13pt">המסלול שלי</b><span style="color:var(--mute);font-size:9pt">סמנו ✓ בכל עמוד שסיימתם</span></div>
+    <div class="pr"><span class="l">לפני שמתחילים</span><span>איך עובדים עם החוברת</span><span class="pg">עמ' 2</span><span class="cb"></span><span class="dt">תאריך</span></div><div class="pr"><span class="l">חזרה</span><span>מה כבר למדתי ביחידה 1</span><span class="pg">עמ' 3</span><span class="cb"></span><span class="dt">תאריך</span></div><div class="pr"><span class="l">כרטיס הצלילים</span><span>לגזור ולשמור</span><span class="pg">עמ' 4</span><span class="cb"></span><span class="dt">תאריך</span></div><div class="pr"><span class="l">שיעור 1</span><span>הצליל <span class="en">c k</span></span><span class="pg">עמ' 5</span><span class="cb"></span><span class="dt">תאריך</span></div><div class="pr"><span class="l">שיעור 2</span><span>הצליל <span class="en">e</span></span><span class="pg">עמ' 6</span><span class="cb"></span><span class="dt">תאריך</span></div><div class="pr"><span class="l">שיעור 3</span><span>הצליל <span class="en">h</span></span><span class="pg">עמ' 7</span><span class="cb"></span><span class="dt">תאריך</span></div><div class="pr"><span class="l">שיעור 4</span><span>הצליל <span class="en">r</span></span><span class="pg">עמ' 8</span><span class="cb"></span><span class="dt">תאריך</span></div><div class="pr"><span class="l">שיעור 5</span><span>מחברים צלילים</span><span class="pg">עמ' 9</span><span class="cb"></span><span class="dt">תאריך</span></div><div class="pr"><span class="l">שיעור 6</span><span>הצליל <span class="en">m</span></span><span class="pg">עמ' 10</span><span class="cb"></span><span class="dt">תאריך</span></div><div class="pr"><span class="l">שיעור 7</span><span>הצליל <span class="en">d</span></span><span class="pg">עמ' 11</span><span class="cb"></span><span class="dt">תאריך</span></div><div class="pr"><span class="l">שיעור 8</span><span>מחברים צלילים 2</span><span class="pg">עמ' 12</span><span class="cb"></span><span class="dt">תאריך</span></div><div class="pr"><span class="l">שיעור 9</span><span>בונים מילים</span><span class="pg">עמ' 13</span><span class="cb"></span><span class="dt">תאריך</span></div><div class="pr"><span class="l">שיעור 10</span><span>בודק/ת את עצמי</span><span class="pg">עמ' 14</span><span class="cb"></span><span class="dt">תאריך</span></div>
+  </div>
+  <div class="endbox" style="margin-top:5mm;width:128mm">
+    <b>בסוף החוברת אני יכול/ה:</b><br>
+    ✓ לומר את הצליל של 7 אותיות חדשות<br>
+    ✓ לקרוא מילים כמו <span class="en">cat · pen · map</span><br>
+    ✓ לקרוא סיפור קצר — <span class="en">I am Dan. I can rap.</span>
+  </div>
+  <div class="logo-slot">מקום ללוגו</div>
+  <div class="foot"><span class="cr">© כל הזכויות שמורות לרועי גולדפדר - גולד</span><span class="pn">1</span><span class="fl"></span></div>
+</section>
+<section class="page">
+  <div class="hdr"><div><h1>איך עובדים עם החוברת?</h1><div class="sub">לפני שמתחילים · כמו בחוברת 1</div></div><svg class="ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg></div>
+  <p style="font-size:12.5pt;margin-bottom:6mm">ממשיכים בדיוק כמו בחוברת 1: לבד, בקצב שלכם. <b>אין מבחן ואין ציונים.</b></p>
+  <div class="steps">
+    <p><b class="n">1</b>כל שיעור הוא עמוד אחד. בכל עמוד לומדים <b>צליל אחד</b>.</p>
+    <p><b class="n">2</b>בכל משימה יש קודם <span class="ex">דוגמה</span> — פתורה בשבילכם. מסתכלים עליה ועושים אותו דבר.</p>
+    <p><b class="n">3</b>מתחת לכל אות באנגלית כתוב <b>הצליל שלה בעברית</b>. זה עוזר לקרוא.</p>
+    <p><b class="n">4</b>שכחתם צליל? מסתכלים ב<b>כרטיס הצלילים</b> (עמוד 4). יש בו גם את הצלילים מחוברת 1.</p>
+    <p><b class="n">5</b>סיימתם עמוד? בודקים לבד ב<b>דף התשובות</b> (עמוד 16), ומסמנים ✓ ב"המסלול שלי".</p>
+  </div>
+  <p style="font-weight:700;margin:6mm 0 3mm">הסימנים בחוברת:</p>
+  <div class="legend"><div><svg class="ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>קוראים</div><div><svg class="ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>כותבים</div><div><svg class="ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="12" cy="12" r="9" stroke-dasharray="3 3"/></svg>מקיפים</div><div><svg class="ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>מחברים בקו</div><div><svg class="ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg>מסמנים ✓</div></div>
+  <div class="stuck"><svg class="ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg><div><b>נתקעתם?</b> זה בסדר גמור. מסמנים <b>?</b> ליד המשימה וממשיכים הלאה.<br>נעבור על זה יחד בשיעור.</div></div>
+  <div class="foot"><span class="cr">© כל הזכויות שמורות לרועי גולדפדר - גולד</span><span class="pn">2</span><span class="fl"></span></div>
+</section>
+<section class="page">
+  <div class="hdr"><div><h1>חזרה: מה כבר למדתי</h1><div class="sub">לפני שמתחילים · יחידה 1</div></div><svg class="ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg></div>
+  <p style="margin-bottom:5mm">ביחידה 1 למדתם 6 צלילים וקראתם את המילים הראשונות שלכם. <b>בואו נראה מה נשאר בראש.</b></p>
+  <div class="task"><span class="num">1</span><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg><span class="tt">כתבו מתחת לכל אות את הצליל שלה בעברית:</span> <span class="note">(מותר להציץ בכרטיס הצלילים)</span></div>
+  <div style="display:flex;justify-content:center;gap:4mm;direction:ltr;margin:3mm 0 7mm"><span class="tl"><b style="min-width:13mm;height:14mm;font-size:24pt">s</b><i></i></span><span class="tl"><b style="min-width:13mm;height:14mm;font-size:24pt">a</b><i></i></span><span class="tl"><b style="min-width:13mm;height:14mm;font-size:24pt">t</b><i></i></span><span class="tl"><b style="min-width:13mm;height:14mm;font-size:24pt">p</b><i></i></span><span class="tl"><b style="min-width:13mm;height:14mm;font-size:24pt">i</b><i></i></span><span class="tl"><b style="min-width:13mm;height:14mm;font-size:24pt">n</b><i></i></span></div>
+  <div class="task"><span class="num">2</span><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><span class="tt">קראו לבד וסמנו:</span> <span class="note">✓ קראתי לבד &nbsp; ~ עם קצת עזרה</span></div>
+  <div class="chk" style="margin:3mm 0 7mm"><div><span>sat</span><span class="cb"></span></div><div><span>tip</span><span class="cb"></span></div><div><span>pan</span><span class="cb"></span></div><div><span>nap</span><span class="cb"></span></div><div><span>sit</span><span class="cb"></span></div><div><span>tap</span><span class="cb"></span></div><div><span>pin</span><span class="cb"></span></div><div><span>an</span><span class="cb"></span></div></div>
+  <div class="task"><span class="num">3</span><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><span class="tt">קראו את הסיפור מחוברת 1:</span></div>
+  <div class="story" style="margin:3mm 0 7mm">I sit. I tap. I nap.</div>
+  <div class="endbox"><b><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg> למה חוזרים?</b><br>כשנזכרים במשהו שלמדנו לפני זמן, המוח שומר אותו חזק יותר. מה ששכחתם — חוזר מהר. וזה בדיוק המטרה.</div>
+  <div class="cando"><b>אני יכול/ה</b><span><span class="cb"></span>לזכור את 6 הצלילים</span><span><span class="cb"></span>לקרוא מילים מחוברת 1</span></div>
+  <div class="foot"><span class="cr">© כל הזכויות שמורות לרועי גולדפדר - גולד</span><span class="pn">3</span><span class="fl"></span></div>
+</section>
+<section class="page">
+  <div class="hdr"><div><h1>כרטיס הצלילים שלי</h1><div class="sub">יחידה 2 · <span class="en sp">c k e h r m d</span> · חוזרים לעמוד הזה בכל פעם שצריך</div></div><svg class="ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></div>
+  <p style="margin-bottom:3mm">שכחתם צליל? <b>מסתכלים כאן.</b> 7 אותיות חדשות — אבל רק 6 צלילים, כי <span class="en">c</span> ו-<span class="en">k</span> נשמעות אותו דבר.</p>
+  <div class="card">
+    <div class="r h"><span>האות</span><span style="text-align:center">נשמעת כמו</span><span>מילה לדוגמה</span><span style="text-align:left">שם האות</span></div>
+    <div class="r"><span class="L">c<small>C</small></span><span class="S">ק</span><span class="W"><svg class="ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M5 20v-8.5L4 4l4.5 3.5h7L20 4l-1 7.5V20Z"/><path d="M9.5 13h.01"/><path d="M14.5 13h.01"/><path d="M11 16.5h2l-1 1z"/><path d="M2 15.5h4"/><path d="M18 15.5h4"/></svg><span><b><u>c</u>at</b><small>חתול</small></span></span><span class="N">סִי</span></div><div class="r"><span class="L">k<small>K</small></span><span class="S">ק</span><span class="W"><svg class="ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg><span><b><u>k</u>it</b><small>ערכה</small></span></span><span class="N">קֵיי</span></div><div class="r"><span class="L">e<small>E</small></span><span class="S">אֶ</span><span class="W"><svg class="ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L8 19l-5 2 2-5Z"/><path d="m15 6 3 3"/></svg><span><b>p<u>e</u>n</b><small>עט</small></span></span><span class="N">אִי</span></div><div class="r"><span class="L">h<small>H</small></span><span class="S">ה</span><span class="W"><svg class="ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M7 16V7a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v9"/><path d="M2 16h20v2H2z"/><path d="M7 12h10"/></svg><span><b><u>h</u>at</b><small>כובע</small></span></span><span class="N">אֵייץ׳</span></div><div class="r"><span class="L">r<small>R</small></span><span class="S">ר</span><span class="W"><svg class="ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg><span><b><u>r</u>ap</b><small>ראפ</small></span></span><span class="N">אָר</span></div><div class="r"><span class="L">m<small>M</small></span><span class="S">מ</span><span class="W"><svg class="ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15"/><path d="M15 6v15"/></svg><span><b><u>m</u>ap</b><small>מפה</small></span></span><span class="N">אֶם</span></div><div class="r"><span class="L">d<small>D</small></span><span class="S">ד</span><span class="W"><svg class="ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M12 2.7 5.6 9.1a9 9 0 1 0 12.8 0Z" fill="currentColor"/></svg><span><b>re<u>d</u></b><small>אדום</small></span></span><span class="N">דִי</span></div>
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4mm">
+    <span style="font-size:10pt;color:var(--mute)">ומחוברת 1:</span><div class="old"><span>s<i>ס</i></span><span>a<i>אֶ</i></span><span>t<i>ט</i></span><span>p<i>פ</i></span><span>i<i>אִ</i></span><span>n<i>נ</i></span></div>
+  </div>
+  <div class="endbox" style="margin-top:4mm"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg> <b>שימו לב:</b> גם <span class="en">a</span> וגם <span class="en">e</span> נשמעות קרוב ל-אֶ.
+  ב-<span class="en">a</span> הפה נפתח רחב (<span class="en">cat</span>), ב-<span class="en">e</span> חיוך קטן (<span class="en">pen</span>).</div>
+  <div class="foot"><span class="cr">© כל הזכויות שמורות לרועי גולדפדר - גולד</span><span class="pn">4</span><span class="fl"></span></div>
+</section>
+<section class="page">
+  <div class="hdr"><div><h1>הצליל <span class="en">c k</span></h1><div class="sub">יחידה 2 · <span class="en sp">c k e h r m d</span></div></div><div class="prog"><span class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i></span><span>שיעור 1 מתוך 10</span></div></div>
+  <div class="warm"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg><span>חזרה — אמרו את הצלילים:</span><span class="tiles"><span class="tl"><b>s</b><i>ס</i></span></span><span class="tiles"><span class="tl"><b>a</b><i>אֶ</i></span></span><span class="tiles"><span class="tl"><b>t</b><i>ט</i></span></span><span class="tiles"><span class="tl"><b>p</b><i>פ</i></span></span><span class="tiles"><span class="tl"><b>i</b><i>אִ</i></span></span><span class="tiles"><span class="tl"><b>n</b><i>נ</i></span></span></div>
+  <div class="lcard">
+    <div class="big en">c k<small>C K</small></div>
+    <div class="mid"><small>שם האות</small><span>סִי · קֵיי</span></div>
+    <div class="snd"><small>הצליל בתוך מילה</small><b>ק</b></div>
+  </div>
+  <div class="exs">
+    <span class="mean">חתול</span>
+    <span class="word en">cat</span><span class="arr">→</span><span class="tiles"><span class="tl big blk"><b>c</b><i>ק</i></span><span class="tl big"><b>a</b><i>אֶ</i></span><span class="tl big"><b>t</b><i>ט</i></span></span>
+    <span class="obj"><svg class="ic" width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M5 20v-8.5L4 4l4.5 3.5h7L20 4l-1 7.5V20Z"/><path d="M9.5 13h.01"/><path d="M14.5 13h.01"/><path d="M11 16.5h2l-1 1z"/><path d="M2 15.5h4"/><path d="M18 15.5h4"/></svg></span>
+  </div>
+  <p class="tip"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg> שתי אותיות, צליל אחד: ק. כמו <span class="en">cat</span> וכמו <span class="en">kit</span>.</p>
+  <div class="task"><span class="num">1</span><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="12" cy="12" r="9" stroke-dasharray="3 3"/></svg><span class="tt">הקיפו כל <b class="en">c / k</b></span></div>
+  <div class="circ en" dir="ltr"><span class="cir">c</span><span class="">o</span><span class="">k</span><span class="">e</span><span class="">c</span><span class="">a</span><span class="">k</span><span class="">s</span></div>
+  <div class="task"><span class="num">2</span><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><span class="tt">קראו צליל אחר צליל, ואז את כל המילה:</span></div>
+  <div class="rws" dir="ltr"><div class="rw"><span class="tiles"><span class="tl"><b>c</b><i>ק</i></span><span class="tl"><b>a</b><i>אֶ</i></span><span class="tl"><b>t</b><i>ט</i></span></span><span class="ex">דוגמה — קוראים: קֶט</span></div><div class="rw"><span class="tiles"><span class="tl"><b>c</b><i>ק</i></span><span class="tl"><b>a</b><i>אֶ</i></span><span class="tl"><b>n</b><i>נ</i></span></span></div><div class="rw"><span class="tiles"><span class="tl"><b>k</b><i>ק</i></span><span class="tl"><b>i</b><i>אִ</i></span><span class="tl"><b>t</b><i>ט</i></span></span></div><div class="rw"><span class="tiles"><span class="tl"><b>c</b><i>ק</i></span><span class="tl"><b>a</b><i>אֶ</i></span><span class="tl"><b>p</b><i>פ</i></span></span></div></div>
+  <div class="task"><span class="num">3</span><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg><span class="tt">עברו על האפור, ואז המשיכו לבד עד סוף השורה:</span></div>
+  <div class="hw ghost"><div class="g" dir="ltr"><span style="left:2%">c</span><span style="left:22%">c</span><span style="left:42%">c</span></div></div><p class="wr">ועכשיו כתבו לבד את המילה <b class="en">cat</b> :</p><div class="hw"></div>
+  <div class="cando"><b>אני יכול/ה</b><span><span class="cb"></span>לומר את הצליל של <span class="en">c k</span></span><span><span class="cb"></span>לקרוא 4 מילים</span></div>
+  <div class="foot"><span class="cr">© כל הזכויות שמורות לרועי גולדפדר - גולד</span><span class="pn">5</span><span class="fl"></span></div>
+</section>
+<section class="page">
+  <div class="hdr"><div><h1>הצליל <span class="en">e</span></h1><div class="sub">יחידה 2 · <span class="en sp">c k e h r m d</span></div></div><div class="prog"><span class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i></span><span>שיעור 2 מתוך 10</span></div></div>
+  <div class="warm"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg><span>חימום — קראו צליל אחר צליל:</span><span class="tiles"><span class="tl"><b>c</b><i>ק</i></span><span class="tl"><b>a</b><i>אֶ</i></span><span class="tl"><b>t</b><i>ט</i></span></span><span class="tiles"><span class="tl"><b>k</b><i>ק</i></span><span class="tl"><b>i</b><i>אִ</i></span><span class="tl"><b>t</b><i>ט</i></span></span><span class="tiles"><span class="tl"><b>c</b><i>ק</i></span><span class="tl"><b>a</b><i>אֶ</i></span><span class="tl"><b>p</b><i>פ</i></span></span></div>
+  <div class="lcard">
+    <div class="big en">e<small>E</small></div>
+    <div class="mid"><small>שם האות</small><span>אִי</span></div>
+    <div class="snd"><small>הצליל בתוך מילה</small><b>אֶ</b></div>
+  </div>
+  <div class="exs">
+    <span class="mean">עט</span>
+    <span class="word en">pen</span><span class="arr">→</span><span class="tiles"><span class="tl big blk"><b>p</b><i>פ</i></span><span class="tl big"><b>e</b><i>אֶ</i></span><span class="tl big"><b>n</b><i>נ</i></span></span>
+    <span class="obj"><svg class="ic" width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L8 19l-5 2 2-5Z"/><path d="m15 6 3 3"/></svg></span>
+  </div>
+  <p class="tip"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg> <span class="en">e</span> היא תנועה: צליל קצר, כמו אֶ. חיוך קטן — <span class="en">pen</span>.</p>
+  <div class="task"><span class="num">1</span><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="12" cy="12" r="9" stroke-dasharray="3 3"/></svg><span class="tt">הקיפו כל <b class="en">e</b></span></div>
+  <div class="circ en" dir="ltr"><span class="cir">e</span><span class="">a</span><span class="">e</span><span class="">o</span><span class="">e</span><span class="">c</span><span class="">e</span><span class="">i</span></div>
+  <div class="task"><span class="num">2</span><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><span class="tt">קראו צליל אחר צליל, ואז את כל המילה:</span></div>
+  <div class="rws" dir="ltr"><div class="rw"><span class="tiles"><span class="tl"><b>p</b><i>פ</i></span><span class="tl"><b>e</b><i>אֶ</i></span><span class="tl"><b>n</b><i>נ</i></span></span><span class="ex">דוגמה — קוראים: פֶּן</span></div><div class="rw"><span class="tiles"><span class="tl"><b>t</b><i>ט</i></span><span class="tl"><b>e</b><i>אֶ</i></span><span class="tl"><b>n</b><i>נ</i></span></span></div><div class="rw"><span class="tiles"><span class="tl"><b>n</b><i>נ</i></span><span class="tl"><b>e</b><i>אֶ</i></span><span class="tl"><b>t</b><i>ט</i></span></span></div><div class="rw"><span class="tiles"><span class="tl"><b>p</b><i>פ</i></span><span class="tl"><b>e</b><i>אֶ</i></span><span class="tl"><b>t</b><i>ט</i></span></span></div></div>
+  <div class="task"><span class="num">3</span><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg><span class="tt">עברו על האפור, ואז המשיכו לבד עד סוף השורה:</span></div>
+  <div class="hw ghost"><div class="g" dir="ltr"><span style="left:2%">e</span><span style="left:22%">e</span><span style="left:42%">e</span></div></div><p class="wr">ועכשיו כתבו לבד את המילה <b class="en">pen</b> :</p><div class="hw"></div>
+  <div class="cando"><b>אני יכול/ה</b><span><span class="cb"></span>לומר את הצליל של <span class="en">e</span></span><span><span class="cb"></span>לקרוא 4 מילים</span></div>
+  <div class="foot"><span class="cr">© כל הזכויות שמורות לרועי גולדפדר - גולד</span><span class="pn">6</span><span class="fl"></span></div>
+</section>
+<section class="page">
+  <div class="hdr"><div><h1>הצליל <span class="en">h</span></h1><div class="sub">יחידה 2 · <span class="en sp">c k e h r m d</span></div></div><div class="prog"><span class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span>שיעור 3 מתוך 10</span></div></div>
+  <div class="warm"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg><span>חימום — קראו צליל אחר צליל:</span><span class="tiles"><span class="tl"><b>p</b><i>פ</i></span><span class="tl"><b>e</b><i>אֶ</i></span><span class="tl"><b>n</b><i>נ</i></span></span><span class="tiles"><span class="tl"><b>n</b><i>נ</i></span><span class="tl"><b>e</b><i>אֶ</i></span><span class="tl"><b>t</b><i>ט</i></span></span><span class="tiles"><span class="tl"><b>c</b><i>ק</i></span><span class="tl"><b>a</b><i>אֶ</i></span><span class="tl"><b>t</b><i>ט</i></span></span></div>
+  <div class="lcard">
+    <div class="big en">h<small>H</small></div>
+    <div class="mid"><small>שם האות</small><span>אֵייץ׳</span></div>
+    <div class="snd"><small>הצליל בתוך מילה</small><b>ה</b></div>
+  </div>
+  <div class="exs">
+    <span class="mean">כובע</span>
+    <span class="word en">hat</span><span class="arr">→</span><span class="tiles"><span class="tl big blk"><b>h</b><i>ה</i></span><span class="tl big"><b>a</b><i>אֶ</i></span><span class="tl big"><b>t</b><i>ט</i></span></span>
+    <span class="obj"><svg class="ic" width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M7 16V7a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v9"/><path d="M2 16h20v2H2z"/><path d="M7 12h10"/></svg></span>
+  </div>
+  <p class="tip"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg> שימו יד מול הפה ואמרו <span class="en">h</span>. מרגישים אוויר? זה הצליל.</p>
+  <div class="task"><span class="num">1</span><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="12" cy="12" r="9" stroke-dasharray="3 3"/></svg><span class="tt">הקיפו כל <b class="en">h</b></span></div>
+  <div class="circ en" dir="ltr"><span class="cir">h</span><span class="">n</span><span class="">h</span><span class="">k</span><span class="">h</span><span class="">b</span><span class="">h</span><span class="">m</span></div>
+  <div class="task"><span class="num">2</span><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><span class="tt">קראו צליל אחר צליל, ואז את כל המילה:</span></div>
+  <div class="rws" dir="ltr"><div class="rw"><span class="tiles"><span class="tl"><b>h</b><i>ה</i></span><span class="tl"><b>a</b><i>אֶ</i></span><span class="tl"><b>t</b><i>ט</i></span></span><span class="ex">דוגמה — קוראים: הֶט</span></div><div class="rw"><span class="tiles"><span class="tl"><b>h</b><i>ה</i></span><span class="tl"><b>i</b><i>אִ</i></span><span class="tl"><b>t</b><i>ט</i></span></span></div><div class="rw"><span class="tiles"><span class="tl"><b>h</b><i>ה</i></span><span class="tl"><b>e</b><i>אֶ</i></span><span class="tl"><b>n</b><i>נ</i></span></span></div><div class="rw"><span class="tiles"><span class="tl"><b>h</b><i>ה</i></span><span class="tl"><b>i</b><i>אִ</i></span><span class="tl"><b>m</b><i>מ</i></span></span></div></div>
+  <div class="task"><span class="num">3</span><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg><span class="tt">עברו על האפור, ואז המשיכו לבד עד סוף השורה:</span></div>
+  <div class="hw ghost"><div class="g" dir="ltr"><span style="left:2%">h</span><span style="left:22%">h</span><span style="left:42%">h</span></div></div><p class="wr">ועכשיו כתבו לבד את המילה <b class="en">hat</b> :</p><div class="hw"></div>
+  <div class="cando"><b>אני יכול/ה</b><span><span class="cb"></span>לומר את הצליל של <span class="en">h</span></span><span><span class="cb"></span>לקרוא 4 מילים</span></div>
+  <div class="foot"><span class="cr">© כל הזכויות שמורות לרועי גולדפדר - גולד</span><span class="pn">7</span><span class="fl"></span></div>
+</section>
+<section class="page">
+  <div class="hdr"><div><h1>הצליל <span class="en">r</span></h1><div class="sub">יחידה 2 · <span class="en sp">c k e h r m d</span></div></div><div class="prog"><span class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span>שיעור 4 מתוך 10</span></div></div>
+  <div class="warm"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg><span>חימום — קראו צליל אחר צליל:</span><span class="tiles"><span class="tl"><b>h</b><i>ה</i></span><span class="tl"><b>a</b><i>אֶ</i></span><span class="tl"><b>t</b><i>ט</i></span></span><span class="tiles"><span class="tl"><b>h</b><i>ה</i></span><span class="tl"><b>e</b><i>אֶ</i></span><span class="tl"><b>n</b><i>נ</i></span></span><span class="tiles"><span class="tl"><b>p</b><i>פ</i></span><span class="tl"><b>e</b><i>אֶ</i></span><span class="tl"><b>t</b><i>ט</i></span></span></div>
+  <div class="lcard">
+    <div class="big en">r<small>R</small></div>
+    <div class="mid"><small>שם האות</small><span>אָר</span></div>
+    <div class="snd"><small>הצליל בתוך מילה</small><b>ר</b></div>
+  </div>
+  <div class="exs">
+    <span class="mean">ראפ</span>
+    <span class="word en">rap</span><span class="arr">→</span><span class="tiles"><span class="tl big blk"><b>r</b><i>ר</i></span><span class="tl big"><b>a</b><i>אֶ</i></span><span class="tl big"><b>p</b><i>פ</i></span></span>
+    <span class="obj"><svg class="ic" width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg></span>
+  </div>
+  <p class="tip"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg> <span class="en">r</span> באנגלית רכה: הלשון מתקפלת אחורה ולא נוגעת. לא מגרגרים בגרון.</p>
+  <div class="task"><span class="num">1</span><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="12" cy="12" r="9" stroke-dasharray="3 3"/></svg><span class="tt">הקיפו כל <b class="en">r</b></span></div>
+  <div class="circ en" dir="ltr"><span class="cir">r</span><span class="">n</span><span class="">r</span><span class="">h</span><span class="">r</span><span class="">v</span><span class="">r</span><span class="">m</span></div>
+  <div class="task"><span class="num">2</span><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><span class="tt">קראו צליל אחר צליל, ואז את כל המילה:</span></div>
+  <div class="rws" dir="ltr"><div class="rw"><span class="tiles"><span class="tl"><b>r</b><i>ר</i></span><span class="tl"><b>a</b><i>אֶ</i></span><span class="tl"><b>t</b><i>ט</i></span></span><span class="ex">דוגמה — קוראים: רֶט</span></div><div class="rw"><span class="tiles"><span class="tl"><b>r</b><i>ר</i></span><span class="tl"><b>a</b><i>אֶ</i></span><span class="tl"><b>n</b><i>נ</i></span></span></div><div class="rw"><span class="tiles"><span class="tl"><b>r</b><i>ר</i></span><span class="tl"><b>i</b><i>אִ</i></span><span class="tl"><b>p</b><i>פ</i></span></span></div><div class="rw"><span class="tiles"><span class="tl"><b>r</b><i>ר</i></span><span class="tl"><b>e</b><i>אֶ</i></span><span class="tl"><b>n</b><i>נ</i></span><span class="tl"><b>t</b><i>ט</i></span></span></div></div>
+  <div class="task"><span class="num">3</span><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg><span class="tt">עברו על האפור, ואז המשיכו לבד עד סוף השורה:</span></div>
+  <div class="hw ghost"><div class="g" dir="ltr"><span style="left:2%">r</span><span style="left:22%">r</span><span style="left:42%">r</span></div></div><p class="wr">ועכשיו כתבו לבד את המילה <b class="en">rap</b> :</p><div class="hw"></div>
+  <div class="cando"><b>אני יכול/ה</b><span><span class="cb"></span>לומר את הצליל של <span class="en">r</span></span><span><span class="cb"></span>לקרוא 4 מילים</span></div>
+  <div class="foot"><span class="cr">© כל הזכויות שמורות לרועי גולדפדר - גולד</span><span class="pn">8</span><span class="fl"></span></div>
+</section>
+<section class="page">
+  <div class="hdr"><div><h1>מחברים צלילים</h1><div class="sub">יחידה 2 · <span class="en sp">c k e h r m d</span></div></div><div class="prog"><span class="dots"><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span>שיעור 5 מתוך 10</span></div></div>
+  <div class="howto"><b>איך קוראים מילה?</b>
+<p><b>1.</b> אומרים כל צליל לאט: <b>ק… אֶ… ט</b></p>
+<p><b>2.</b> אומרים שוב, מהר ומחובר — ושומעים מילה.</p>
+<p><b>3.</b> בודקים בתמונה — זה מתאים?</p></div>
+  <div class="task"><span class="num">1</span><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg><span class="tt">קראו וכתבו את המילה. התמונה תעזור לבדוק.</span></div>
+  <div style="margin-top:3mm"><div class="brow first"><span class="exb">דוגמה</span><span class="bi"><svg class="ic" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M5 20v-8.5L4 4l4.5 3.5h7L20 4l-1 7.5V20Z"/><path d="M9.5 13h.01"/><path d="M14.5 13h.01"/><path d="M11 16.5h2l-1 1z"/><path d="M2 15.5h4"/><path d="M18 15.5h4"/></svg><small>חתול</small></span><span class="bl"><span class="ghostw en">cat</span></span><span class="arr">→</span><span class="tiles"><span class="tl big"><b>c</b><i>ק</i></span><span class="tl big"><b>a</b><i>אֶ</i></span><span class="tl big"><b>t</b><i>ט</i></span></span></div><div class="brow"><span class="bi"><svg class="ic" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L8 19l-5 2 2-5Z"/><path d="m15 6 3 3"/></svg><small>עט</small></span><span class="bl"></span><span class="arr">→</span><span class="tiles"><span class="tl big"><b>p</b><i>פ</i></span><span class="tl big"><b>e</b><i>אֶ</i></span><span class="tl big"><b>n</b><i>נ</i></span></span></div><div class="brow"><span class="bi"><svg class="ic" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M7 16V7a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v9"/><path d="M2 16h20v2H2z"/><path d="M7 12h10"/></svg><small>כובע</small></span><span class="bl"></span><span class="arr">→</span><span class="tiles"><span class="tl big"><b>h</b><i>ה</i></span><span class="tl big"><b>a</b><i>אֶ</i></span><span class="tl big"><b>t</b><i>ט</i></span></span></div><div class="brow"><span class="bi"><svg class="ic" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg><small>ראפ</small></span><span class="bl"></span><span class="arr">→</span><span class="tiles"><span class="tl big"><b>r</b><i>ר</i></span><span class="tl big"><b>a</b><i>אֶ</i></span><span class="tl big"><b>p</b><i>פ</i></span></span></div></div>
+  <p class="tip" style="margin-top:2mm"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg> שמתם לב? <span class="en">cat</span> ו-<span class="en">hat</span> — רק צליל אחד שונה, ויש מילה חדשה.</p>
+  <div class="task"><span class="num">2</span><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><span class="tt">ועכשיו — <b>בלי העברית!</b> קראו את אותן מילים.</span> <span class="note">(מותר להציץ בכרטיס הצלילים)</span></div>
+  <div class="readrow"><span class="tiles"><span class="tl big"><b>c</b></span><span class="tl big"><b>a</b></span><span class="tl big"><b>t</b></span></span><span class="tiles"><span class="tl big"><b>p</b></span><span class="tl big"><b>e</b></span><span class="tl big"><b>n</b></span></span><span class="tiles"><span class="tl big"><b>h</b></span><span class="tl big"><b>a</b></span><span class="tl big"><b>t</b></span></span><span class="tiles"><span class="tl big"><b>r</b></span><span class="tl big"><b>a</b></span><span class="tl big"><b>p</b></span></span></div>
+  <div class="cando"><b>אני יכול/ה</b><span><span class="cb"></span>לחבר 3 צלילים</span><span><span class="cb"></span>לקרוא בלי עזרה</span></div>
+  <div class="foot"><span class="cr">© כל הזכויות שמורות לרועי גולדפדר - גולד</span><span class="pn">9</span><span class="fl"></span></div>
+</section>
+<section class="page">
+  <div class="hdr"><div><h1>הצליל <span class="en">m</span></h1><div class="sub">יחידה 2 · <span class="en sp">c k e h r m d</span></div></div><div class="prog"><span class="dots"><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span>שיעור 6 מתוך 10</span></div></div>
+  <div class="warm"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg><span>חימום — קראו צליל אחר צליל:</span><span class="tiles"><span class="tl"><b>r</b><i>ר</i></span><span class="tl"><b>a</b><i>אֶ</i></span><span class="tl"><b>t</b><i>ט</i></span></span><span class="tiles"><span class="tl"><b>r</b><i>ר</i></span><span class="tl"><b>i</b><i>אִ</i></span><span class="tl"><b>p</b><i>פ</i></span></span><span class="tiles"><span class="tl"><b>h</b><i>ה</i></span><span class="tl"><b>a</b><i>אֶ</i></span><span class="tl"><b>t</b><i>ט</i></span></span></div>
+  <div class="lcard">
+    <div class="big en">m<small>M</small></div>
+    <div class="mid"><small>שם האות</small><span>אֶם</span></div>
+    <div class="snd"><small>הצליל בתוך מילה</small><b>מ</b></div>
+  </div>
+  <div class="exs">
+    <span class="mean">מפה</span>
+    <span class="word en">map</span><span class="arr">→</span><span class="tiles"><span class="tl big blk"><b>m</b><i>מ</i></span><span class="tl big"><b>a</b><i>אֶ</i></span><span class="tl big"><b>p</b><i>פ</i></span></span>
+    <span class="obj"><svg class="ic" width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15"/><path d="M15 6v15"/></svg></span>
+  </div>
+  <p class="tip"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg> סוגרים שפתיים ומזמזמים: מממ… מרגישים את הרטט בשפתיים? זה <span class="en">m</span>.</p>
+  <div class="task"><span class="num">1</span><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="12" cy="12" r="9" stroke-dasharray="3 3"/></svg><span class="tt">הקיפו כל <b class="en">m</b></span></div>
+  <div class="circ en" dir="ltr"><span class="cir">m</span><span class="">n</span><span class="">m</span><span class="">w</span><span class="">m</span><span class="">h</span><span class="">m</span><span class="">r</span></div>
+  <div class="task"><span class="num">2</span><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><span class="tt">קראו צליל אחר צליל, ואז את כל המילה:</span></div>
+  <div class="rws" dir="ltr"><div class="rw"><span class="tiles"><span class="tl"><b>m</b><i>מ</i></span><span class="tl"><b>a</b><i>אֶ</i></span><span class="tl"><b>n</b><i>נ</i></span></span><span class="ex">דוגמה — קוראים: מֶן</span></div><div class="rw"><span class="tiles"><span class="tl"><b>h</b><i>ה</i></span><span class="tl"><b>i</b><i>אִ</i></span><span class="tl"><b>m</b><i>מ</i></span></span></div><div class="rw"><span class="tiles"><span class="tl"><b>m</b><i>מ</i></span><span class="tl"><b>i</b><i>אִ</i></span><span class="tl"><b>n</b><i>נ</i></span><span class="tl"><b>t</b><i>ט</i></span></span></div><div class="rw"><span class="tiles"><span class="tl"><b>S</b><i>ס</i></span><span class="tl"><b>a</b><i>אֶ</i></span><span class="tl"><b>m</b><i>מ</i></span></span></div></div>
+  <div class="task"><span class="num">3</span><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg><span class="tt">עברו על האפור, ואז המשיכו לבד עד סוף השורה:</span></div>
+  <div class="hw ghost"><div class="g" dir="ltr"><span style="left:2%">m</span><span style="left:22%">m</span><span style="left:42%">m</span></div></div><p class="wr">ועכשיו כתבו לבד את המילה <b class="en">map</b> :</p><div class="hw"></div>
+  <div class="cando"><b>אני יכול/ה</b><span><span class="cb"></span>לומר את הצליל של <span class="en">m</span></span><span><span class="cb"></span>לקרוא 4 מילים</span></div>
+  <div class="foot"><span class="cr">© כל הזכויות שמורות לרועי גולדפדר - גולד</span><span class="pn">10</span><span class="fl"></span></div>
+</section>
+<section class="page">
+  <div class="hdr"><div><h1>הצליל <span class="en">d</span></h1><div class="sub">יחידה 2 · <span class="en sp">c k e h r m d</span></div></div><div class="prog"><span class="dots"><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span>שיעור 7 מתוך 10</span></div></div>
+  <div class="warm"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg><span>חימום — קראו צליל אחר צליל:</span><span class="tiles"><span class="tl"><b>m</b><i>מ</i></span><span class="tl"><b>a</b><i>אֶ</i></span><span class="tl"><b>p</b><i>פ</i></span></span><span class="tiles"><span class="tl"><b>m</b><i>מ</i></span><span class="tl"><b>a</b><i>אֶ</i></span><span class="tl"><b>n</b><i>נ</i></span></span><span class="tiles"><span class="tl"><b>h</b><i>ה</i></span><span class="tl"><b>i</b><i>אִ</i></span><span class="tl"><b>m</b><i>מ</i></span></span></div>
+  <div class="lcard">
+    <div class="big en">d<small>D</small></div>
+    <div class="mid"><small>שם האות</small><span>דִי</span></div>
+    <div class="snd"><small>הצליל בתוך מילה</small><b>ד</b></div>
+  </div>
+  <div class="exs">
+    <span class="mean">אדום</span>
+    <span class="word en">red</span><span class="arr">→</span><span class="tiles"><span class="tl big blk"><b>r</b><i>ר</i></span><span class="tl big"><b>e</b><i>אֶ</i></span><span class="tl big"><b>d</b><i>ד</i></span></span>
+    <span class="obj"><svg class="ic" width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M12 2.7 5.6 9.1a9 9 0 1 0 12.8 0Z" fill="currentColor"/></svg></span>
+  </div>
+  <p class="tip"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg> טריק: <span class="en">d</span> = <span class="en">c</span> ואחריה מקל גבוה. כותבים קודם את העיגול, ואז את המקל.</p>
+  <div class="task"><span class="num">1</span><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="12" cy="12" r="9" stroke-dasharray="3 3"/></svg><span class="tt">הקיפו כל <b class="en">d</b></span></div>
+  <div class="circ en" dir="ltr"><span class="cir">d</span><span class="">b</span><span class="">d</span><span class="">p</span><span class="">d</span><span class="">a</span><span class="">d</span><span class="">q</span></div>
+  <div class="task"><span class="num">2</span><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><span class="tt">קראו צליל אחר צליל, ואז את כל המילה:</span></div>
+  <div class="rws" dir="ltr"><div class="rw"><span class="tiles"><span class="tl"><b>d</b><i>ד</i></span><span class="tl"><b>a</b><i>אֶ</i></span><span class="tl"><b>d</b><i>ד</i></span></span><span class="ex">דוגמה — קוראים: דֶד</span></div><div class="rw"><span class="tiles"><span class="tl"><b>d</b><i>ד</i></span><span class="tl"><b>i</b><i>אִ</i></span><span class="tl"><b>d</b><i>ד</i></span></span></div><div class="rw"><span class="tiles"><span class="tl"><b>s</b><i>ס</i></span><span class="tl"><b>a</b><i>אֶ</i></span><span class="tl"><b>d</b><i>ד</i></span></span></div><div class="rw"><span class="tiles"><span class="tl"><b>d</b><i>ד</i></span><span class="tl"><b>i</b><i>אִ</i></span><span class="tl"><b>p</b><i>פ</i></span></span></div></div>
+  <div class="task"><span class="num">3</span><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg><span class="tt">עברו על האפור, ואז המשיכו לבד עד סוף השורה:</span></div>
+  <div class="hw ghost"><div class="g" dir="ltr"><span style="left:2%">d</span><span style="left:22%">d</span><span style="left:42%">d</span></div></div><p class="wr">ועכשיו כתבו לבד את המילה <b class="en">red</b> :</p><div class="hw"></div>
+  <div class="cando"><b>אני יכול/ה</b><span><span class="cb"></span>לומר את הצליל של <span class="en">d</span></span><span><span class="cb"></span>לקרוא 4 מילים</span></div>
+  <div class="foot"><span class="cr">© כל הזכויות שמורות לרועי גולדפדר - גולד</span><span class="pn">11</span><span class="fl"></span></div>
+</section>
+<section class="page">
+  <div class="hdr"><div><h1>מחברים צלילים 2</h1><div class="sub">יחידה 2 · <span class="en sp">c k e h r m d</span></div></div><div class="prog"><span class="dots"><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span>שיעור 8 מתוך 10</span></div></div>
+  <div class="howto"><b>איך קוראים מילה?</b>
+<p><b>1.</b> אומרים כל צליל לאט: <b>ק… אֶ… ט</b></p>
+<p><b>2.</b> אומרים שוב, מהר ומחובר — ושומעים מילה.</p>
+<p><b>3.</b> בודקים בתמונה — זה מתאים?</p></div>
+  <div class="task"><span class="num">1</span><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg><span class="tt">קראו וכתבו את המילה. התמונה תעזור לבדוק.</span></div>
+  <div style="margin-top:3mm"><div class="brow first"><span class="exb">דוגמה</span><span class="bi"><svg class="ic" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15"/><path d="M15 6v15"/></svg><small>מפה</small></span><span class="bl"><span class="ghostw en">map</span></span><span class="arr">→</span><span class="tiles"><span class="tl big"><b>m</b><i>מ</i></span><span class="tl big"><b>a</b><i>אֶ</i></span><span class="tl big"><b>p</b><i>פ</i></span></span></div><div class="brow"><span class="bi"><svg class="ic" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M12 2.7 5.6 9.1a9 9 0 1 0 12.8 0Z" fill="currentColor"/></svg><small>אדום</small></span><span class="bl"></span><span class="arr">→</span><span class="tiles"><span class="tl big"><b>r</b><i>ר</i></span><span class="tl big"><b>e</b><i>אֶ</i></span><span class="tl big"><b>d</b><i>ד</i></span></span></div><div class="brow"><span class="bi"><svg class="ic" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="12" cy="5" r="3"/><path d="M12 8v7"/><path d="M7 11h10"/><path d="m8 22 4-7 4 7"/></svg><small>איש</small></span><span class="bl"></span><span class="arr">→</span><span class="tiles"><span class="tl big"><b>m</b><i>מ</i></span><span class="tl big"><b>a</b><i>אֶ</i></span><span class="tl big"><b>n</b><i>נ</i></span></span></div><div class="brow"><span class="bi"><svg class="ic" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="12" cy="12" r="10"/><path d="M16 16s-1.5-2-4-2-4 2-4 2"/><path d="M9 9h.01"/><path d="M15 9h.01"/></svg><small>עצוב</small></span><span class="bl"></span><span class="arr">→</span><span class="tiles"><span class="tl big"><b>s</b><i>ס</i></span><span class="tl big"><b>a</b><i>אֶ</i></span><span class="tl big"><b>d</b><i>ד</i></span></span></div></div>
+  <div class="task"><span class="num">2</span><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><span class="tt">המשפטים החדשים שלי:</span></div>
+  <div class="sent" style="margin-top:2mm">
+    <div><svg class="ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg><b dir="ltr">I can rap.</b><small>אני יכול/ה לעשות ראפ.</small></div>
+    <div><svg class="ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="12" cy="12" r="10"/><path d="M16 16s-1.5-2-4-2-4 2-4 2"/><path d="M9 9h.01"/><path d="M15 9h.01"/></svg><b dir="ltr">I am sad.</b><small>אני עצוב/ה.</small></div>
+    <div><svg class="ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M18 11V9a2 2 0 0 0-4 0"/><path d="M14 10V8a2 2 0 0 0-4 0v2"/><path d="M10 10V4a2 2 0 0 0-4 0v10"/><path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg><b dir="ltr">I can tap.</b><small>אני יכול/ה לגעת.</small></div>
+  </div>
+  <p class="tip" style="margin-top:3mm"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg> מילים חדשות: <span class="en">can</span> = יכול/ה · <span class="en">I am</span> = אני (נשמע: אַי אֶם)</p>
+  <div class="cando"><b>אני יכול/ה</b><span><span class="cb"></span>לחבר 3 צלילים למילה</span><span><span class="cb"></span>לקרוא משפט באנגלית</span></div>
+  <div class="foot"><span class="cr">© כל הזכויות שמורות לרועי גולדפדר - גולד</span><span class="pn">12</span><span class="fl"></span></div>
+</section>
+<section class="page">
+  <div class="hdr"><div><h1>בונים מילים</h1><div class="sub">יחידה 2 · <span class="en sp">c k e h r m d</span></div></div><div class="prog"><span class="dots"><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span>שיעור 9 מתוך 10</span></div></div>
+  <div class="warm" style="justify-content:space-between"><span>האותיות שלנו:</span><span class="tiles"><span class="tl"><b style="border:0;font-size:18pt;min-width:6mm">s</b><i>ס</i></span><span class="tl"><b style="border:0;font-size:18pt;min-width:6mm">a</b><i>אֶ</i></span><span class="tl"><b style="border:0;font-size:18pt;min-width:6mm">t</b><i>ט</i></span><span class="tl"><b style="border:0;font-size:18pt;min-width:6mm">p</b><i>פ</i></span><span class="tl"><b style="border:0;font-size:18pt;min-width:6mm">i</b><i>אִ</i></span><span class="tl"><b style="border:0;font-size:18pt;min-width:6mm">n</b><i>נ</i></span><span class="tl"><b style="border:0;font-size:18pt;min-width:6mm">c</b><i>ק</i></span><span class="tl"><b style="border:0;font-size:18pt;min-width:6mm">k</b><i>ק</i></span><span class="tl"><b style="border:0;font-size:18pt;min-width:6mm">e</b><i>אֶ</i></span><span class="tl"><b style="border:0;font-size:18pt;min-width:6mm">h</b><i>ה</i></span><span class="tl"><b style="border:0;font-size:18pt;min-width:6mm">r</b><i>ר</i></span><span class="tl"><b style="border:0;font-size:18pt;min-width:6mm">m</b><i>מ</i></span><span class="tl"><b style="border:0;font-size:18pt;min-width:6mm">d</b><i>ד</i></span></span></div>
+  <div class="task"><span class="num">1</span><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg><span class="tt">הסתכלו בתמונה. כתבו את המילה — אות אחת בכל תיבה:</span></div>
+  <div class="bw" style="margin-top:3mm"><div class="first"><span class="exb">דוגמה</span><span class="bi"><svg class="ic" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M5 20v-8.5L4 4l4.5 3.5h7L20 4l-1 7.5V20Z"/><path d="M9.5 13h.01"/><path d="M14.5 13h.01"/><path d="M11 16.5h2l-1 1z"/><path d="M2 15.5h4"/><path d="M18 15.5h4"/></svg><small>חתול</small></span><span class="boxes"><span>c</span><span>a</span><span>t</span></span></div><div class=""><span class="bi"><svg class="ic" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L8 19l-5 2 2-5Z"/><path d="m15 6 3 3"/></svg><small>עט</small></span><span class="boxes"><span></span><span></span><span></span></span></div><div class=""><span class="bi"><svg class="ic" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M7 16V7a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v9"/><path d="M2 16h20v2H2z"/><path d="M7 12h10"/></svg><small>כובע</small></span><span class="boxes"><span></span><span></span><span></span></span></div><div class=""><span class="bi"><svg class="ic" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15"/><path d="M15 6v15"/></svg><small>מפה</small></span><span class="boxes"><span></span><span></span><span></span></span></div></div>
+  <div class="task"><span class="num">2</span><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg><span class="tt">איזו אות חסרה? השלימו בעיפרון:</span></div>
+  <div class="miss"><div><svg class="ic" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M12 2.7 5.6 9.1a9 9 0 1 0 12.8 0Z" fill="currentColor"/></svg><span class="boxes"><span class="dsh"></span><span class="k">e</span><span class="k">d</span></span><small>אדום</small></div><div><svg class="ic" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15"/><path d="M15 6v15"/></svg><span class="boxes"><span class="k">m</span><span class="dsh"></span><span class="k">p</span></span><small>מפה</small></div><div><svg class="ic" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M7 16V7a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v9"/><path d="M2 16h20v2H2z"/><path d="M7 12h10"/></svg><span class="boxes"><span class="k">h</span><span class="k">a</span><span class="dsh"></span></span><small>כובע</small></div></div>
+  <p class="tip" style="margin-top:5mm"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> <b>אתגר:</b> אילו עוד מילים אפשר לכתוב עם 13 האותיות שלנו? כתבו אותן בדף "המילים שלי" (עמוד 15).</p>
+  <div class="cando"><b>אני יכול/ה</b><span><span class="cb"></span>לכתוב מילה לפי תמונה</span><span><span class="cb"></span>למצוא אות חסרה</span></div>
+  <div class="foot"><span class="cr">© כל הזכויות שמורות לרועי גולדפדר - גולד</span><span class="pn">13</span><span class="fl"></span></div>
+</section>
+<section class="page">
+  <div class="hdr"><div><h1>בודק/ת את עצמי</h1><div class="sub">יחידה 2 · סיום</div></div><div class="prog"><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span>שיעור 10 מתוך 10</span></div></div>
+  <div class="task"><span class="num">1</span><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span class="tt">חברו כל אות לצליל שלה בעברית:</span> <span class="note">אפשר להיעזר בכרטיס הצלילים</span></div>
+  <div style="position:relative">
+    <svg style="position:absolute;left:0;top:0;width:100%;height:60mm" aria-hidden="true"><line x1="11%" y1="6mm" x2="88%" y2="30mm" stroke="#111" stroke-width="2"/></svg>
+    <div class="match"><div><span class="lt">c</span><span class="d"></span><span class="ex" style="font-size:8pt">דוגמה</span></div><div class="rt"><span class="d"></span><span>ה</span></div><div><span class="lt">h</span><span class="d"></span></div><div class="rt"><span class="d"></span><span>ד</span></div><div><span class="lt">m</span><span class="d"></span></div><div class="rt"><span class="d"></span><span>ק</span></div><div><span class="lt">d</span><span class="d"></span></div><div class="rt"><span class="d"></span><span>ר</span></div><div><span class="lt">r</span><span class="d"></span></div><div class="rt"><span class="d"></span><span>מ</span></div></div>
+  </div>
+  <div class="task"><span class="num">2</span><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><span class="tt">קראו לבד וסמנו:</span> <span class="note">✓ קראתי לבד &nbsp; ~ עם קצת עזרה</span></div>
+  <div class="chk"><div><span>cat</span><span class="cb"></span></div><div><span>pen</span><span class="cb"></span></div><div><span>hat</span><span class="cb"></span></div><div><span>rap</span><span class="cb"></span></div><div><span>map</span><span class="cb"></span></div><div><span>red</span><span class="cb"></span></div><div><span>dad</span><span class="cb"></span></div><div><span>him</span><span class="cb"></span></div></div>
+  <div class="task"><span class="num">3</span><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><span class="tt">קראו את הסיפור הקצר:</span></div>
+  <div class="story">I am Dan. I can rap.<br>I can tap. I sit. I nap.</div>
+  <div class="task"><span class="num">4</span><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01"/><path d="M15 9h.01"/></svg><span class="tt">איך היה לי?</span> <span class="note">הקיפו</span></div>
+  <div class="pills"><span>היה לי קל</span><span>היה בסדר</span><span>עוד מתאמן/ת — וזה בסדר</span></div>
+  <div class="cert" style="margin-top:5mm">
+    <svg class="ic" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+    <div style="flex:1"><div class="k">UNIT 2 · COMPLETE</div><h2>סיימתי את חוברת 2!</h2>
+    <p style="font-size:10pt">אני מכיר/ה 13 אותיות וקורא/ת מילים ומשפטים באנגלית.</p>
+    <div class="ln"><span>שם:</span><span>תאריך:</span><span>המילה שהכי אהבתי:</span><span>חתימת המורה:</span></div></div>
+  </div>
+  <div class="foot"><span class="cr">© כל הזכויות שמורות לרועי גולדפדר - גולד</span><span class="pn">14</span><span class="fl"></span></div>
+</section>
+<section class="page">
+  <div class="hdr"><div><h1>המילים שלי</h1><div class="sub">ממשיכים מחוברת 1 · מילים באנגלית שאני פוגש/ת — בשירים, במשחקים, בטלפון</div></div><svg class="ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 7h6"/><path d="M9 11h6"/><path d="M2 6h3"/><path d="M2 12h3"/><path d="M2 18h3"/></svg></div>
+  <p style="margin-bottom:4mm">אין תשובה נכונה או לא נכונה. אוספים כאן מילים שמעניינות <b>אתכם</b>.</p>
+  <div class="mw"><div class="h"><span>המילה באנגלית</span><span>איפה ראיתי / שמעתי</span><span>מה זה בעברית</span></div><div><span class="en" style="font-size:18pt;color:#999;text-align:right">rap</span><span style="color:#999">שיר ביוטיוב</span><span style="color:#999">ראפ</span></div><div><span></span><span></span><span></span></div><div><span></span><span></span><span></span></div><div><span></span><span></span><span></span></div><div><span></span><span></span><span></span></div><div><span></span><span></span><span></span></div><div><span></span><span></span><span></span></div><div><span></span><span></span><span></span></div><div><span></span><span></span><span></span></div><div><span></span><span></span><span></span></div><div><span></span><span></span><span></span></div></div>
+  <p style="margin-top:3mm"><span class="ex">השורה הראשונה היא דוגמה</span></p>
+  <div class="foot"><span class="cr">© כל הזכויות שמורות לרועי גולדפדר - גולד</span><span class="pn">15</span><span class="fl"></span></div>
+</section>
+<section class="page">
+  <div class="hdr"><div><h1>דף התשובות</h1><div class="sub">בודקים לבד — ומסמנים ✓ ב"המסלול שלי"</div></div><svg class="ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg></div>
+  <p style="margin-bottom:4mm;color:var(--mute)">טעיתם? מעולה — ככה לומדים. מתקנים בעיפרון וממשיכים.</p>
+  <div class="keyg"><div><b>שיעור 1 · הצליל <span class="en">c k</span> (עמ' 5)</b>1. יש 4 (<span class="en">c</span> ×2, <span class="en">k</span> ×2) · 2. <span class="en">cat</span> = קֶט, <span class="en">can</span> = קֶן, <span class="en">kit</span> = קִט, <span class="en">cap</span> = קֶפּ</div><div><b>שיעור 2 · הצליל <span class="en">e</span> (עמ' 6)</b>1. יש 4 פעמים <span class="en">e</span> · 2. <span class="en">pen</span> = פֶּן, <span class="en">ten</span> = טֶן, <span class="en">net</span> = נֶט, <span class="en">pet</span> = פֶּט</div><div><b>שיעור 3 · הצליל <span class="en">h</span> (עמ' 7)</b>1. יש 4 פעמים <span class="en">h</span> · 2. <span class="en">hat</span> = הֶט, <span class="en">hit</span> = הִט, <span class="en">hen</span> = הֶן, <span class="en">him</span> = הִם</div><div><b>שיעור 4 · הצליל <span class="en">r</span> (עמ' 8)</b>1. יש 4 פעמים <span class="en">r</span> · 2. <span class="en">rat</span> = רֶט, <span class="en">ran</span> = רֶן, <span class="en">rip</span> = רִפּ, <span class="en">rent</span> = רֶנְט</div><div><b>שיעור 5 · מחברים צלילים (עמ' 9)</b><span class="en">cat</span> · <span class="en">pen</span> · <span class="en">hat</span> · <span class="en">rap</span></div><div><b>שיעור 6 · הצליל <span class="en">m</span> (עמ' 10)</b>1. יש 4 פעמים <span class="en">m</span> · 2. <span class="en">man</span> = מֶן, <span class="en">him</span> = הִם, <span class="en">mint</span> = מִנְט, <span class="en">Sam</span> = סֶם</div><div><b>שיעור 7 · הצליל <span class="en">d</span> (עמ' 11)</b>1. יש 4 פעמים <span class="en">d</span> · 2. <span class="en">dad</span> = דֶד, <span class="en">did</span> = דִד, <span class="en">sad</span> = סֶד, <span class="en">dip</span> = דִפּ</div><div><b>שיעור 8 · מחברים צלילים 2 (עמ' 12)</b>1. <span class="en">map</span> · <span class="en">red</span> · <span class="en">man</span> · <span class="en">sad</span></div><div><b>שיעור 9 · בונים מילים (עמ' 13)</b>1. <span class="en">cat</span> · <span class="en">pen</span> · <span class="en">hat</span> · <span class="en">map</span> · 2. <span class="en">red</span> · <span class="en">map</span> · <span class="en">hat</span></div><div><b>שיעור 10 · בודק/ת את עצמי (עמ' 14)</b>1. <span class="en">c</span>–ק, <span class="en">h</span>–ה, <span class="en">m</span>–מ, <span class="en">d</span>–ד, <span class="en">r</span>–ר</div><div><b>חזרה (עמ' 3)</b><span class="en">s</span>–ס, <span class="en">a</span>–אֶ, <span class="en">t</span>–ט, <span class="en">p</span>–פ, <span class="en">i</span>–אִ, <span class="en">n</span>–נ</div></div>
+  <div class="endbox" style="position:absolute;left:14mm;right:14mm;bottom:20mm"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg> כל המילים ביחידה: <span class="en">cat · can · kit · cap · pen · ten · net · pet · hat · hit · hen · him · rat · ran · rip · rent · rap · man · mint · map · dad · did · sad · dip · red</span></div>
+  <div class="foot"><span class="cr">© כל הזכויות שמורות לרועי גולדפדר - גולד</span><span class="pn">16</span><span class="fl"></span></div>
+</section>
+</body></html>
