@@ -38,7 +38,7 @@ main{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;
 .how{margin:0;font-size:clamp(18px,2vw,22px);line-height:1.45;max-width:26ch}
 /* breathing guide */
 .breath{display:flex;flex-direction:column;align-items:center;gap:8px;border:0;background:none;padding:4px;min-width:44px}
-.ring{width:clamp(110px,14vw,150px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#fff 0 30%,var(--soft) 31% 100%);border:3px solid #bfe3dc;transform:scale(.72);transition:transform 4s ease-in-out,background-color 1s}
+.ring{width:clamp(110px,14vw,150px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#fff 0 30%,var(--soft) 31% 100%);border:3px solid #bfe3dc;transform:scale(.72);transition:transform 2.5s ease-in-out,background-color 1s}
 .ring span{font-size:17px;color:var(--teal);font-weight:700;max-width:90%}
 .ring.in{transform:scale(1)}
 .dots{display:flex;gap:8px}
@@ -243,7 +243,7 @@ let sx=null, sy=null;
 stage.addEventListener('pointerdown', e => { sx=e.clientX; sy=e.clientY; });
 stage.addEventListener('pointerup', e => { if (sx===null) return; const dx=e.clientX-sx, dy=e.clientY-sy; sx=null;
   if (Math.abs(dx)>60 && Math.abs(dx)>Math.abs(dy)*1.5) step(dx<0?1:-1); });
-// breathing guide: 3 breaths, 4s in / 5s out
+// breathing guide: 3 short breaths, 2.5s in / 3s out (young children)
 let bTimer=null, bBtn=null;
 function stopBreath(){ clearTimeout(bTimer); bTimer=null; if (bBtn){ const r=bBtn.querySelector('.ring'); r.classList.remove('in'); r.querySelector('span').textContent='נושמים יחד'; } bBtn=null; }
 stage.addEventListener('click', e => {
@@ -253,8 +253,8 @@ stage.addEventListener('click', e => {
   const ring=b.querySelector('.ring'), txt=ring.querySelector('span'), dots=[...b.querySelectorAll('.dots i')];
   dots.forEach(d=>d.classList.remove('done'));
   let k=0;
-  const inhale=()=>{ ring.classList.add('in'); txt.textContent='שואפים...'; bTimer=setTimeout(exhale,4000); };
-  const exhale=()=>{ ring.classList.remove('in'); txt.textContent='נושפים...'; bTimer=setTimeout(()=>{ dots[k++].classList.add('done'); if (k<3) inhale(); else { txt.textContent='כל הכבוד'; bTimer=setTimeout(()=>{ txt.textContent='נושמים יחד'; bBtn=null; },3000); } },5000); };
+  const inhale=()=>{ ring.classList.add('in'); txt.textContent='שואפים...'; bTimer=setTimeout(exhale,2500); };
+  const exhale=()=>{ ring.classList.remove('in'); txt.textContent='נושפים...'; bTimer=setTimeout(()=>{ dots[k++].classList.add('done'); if (k<3) inhale(); else { txt.textContent='כל הכבוד'; bTimer=setTimeout(()=>{ txt.textContent='נושמים יחד'; bBtn=null; },3000); } },3000); };
   inhale();
 });
 // ---------- settings ----------
